@@ -149,5 +149,7 @@
         }
       }
     });
+    // Prevent native POST while deferred scripts are still loading.
+    if (submitButton) submitButton.disabled = false;
   });
 })();

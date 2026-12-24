@@ -100,7 +100,7 @@
                             <textarea class="form-textarea" required id="message" name="message" rows="5"></textarea>
                         </div>
                         <div>
-                            <button id="contact-submit-button" type="submit" class="w-full bg-ivs-blue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105" data-lang-key="form_submit_button">Gửi yêu cầu</button>
+                            <button id="contact-submit-button" disabled type="submit" class="w-full bg-ivs-blue hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105" data-lang-key="form_submit_button">Gửi yêu cầu</button>
                         </div>
                     </form>
                     <div role="status" id="form-status" class="mt-4 text-center text-sm text-ivs-text-secondary"></div>
@@ -120,7 +120,7 @@
 <script src="/js/language.js?v=20260821.6"></script>
 <script src="/ai/js/fabController.js"></script>
 <script defer src="/js/contact-config.js"></script>
-<script defer src="/js/contact-page.js"></script>
+<script defer src="/js/contact-page.js?v=44cbaf1-1"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         if (typeof AOS !== 'undefined') {

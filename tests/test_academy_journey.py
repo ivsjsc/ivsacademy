@@ -51,3 +51,19 @@ def test_edtech_consultation_preserves_existing_choice():
         expect(service).to_have_value(choice)
         expect(page.locator("#education-consultation-form:invalid")).to_have_count(1)
         browser.close()
+
+
+def test_contact_waits_for_validation_handler():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route("**/*", lambda route: route.continue_() if route.request.method == "GET" else route.abort())
+        page.route("**/contact-page.js*", lambda route: route.abort(), times=1)
+        page.goto("http://localhost:8000/contact.html", wait_until="domcontentloaded")
+        button = page.locator("#contact-submit-button")
+        expect(button).to_be_disabled()
+        page.reload(wait_until="domcontentloaded")
+        expect(button).to_be_enabled()
+        button.click()
+        expect(page.locator("#form-status")).not_to_be_empty()
+        browser.close()
