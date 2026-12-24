@@ -16,8 +16,8 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | Pages/apps/story/novels/legnaxeintheuniver.html |  | shared | LEGNAXE In The Universe: Character List | 42 | 0 | 0 / 0 / 0 |
 | Pages/apps/story/novels/read-legnaxe_part1_en.html |  | shared | LEGNAXE: The Secret of Great Heaven War | 1 | 0 | 2 / 2 / 0 |
 | Pages/apps/story/novels/read-legnaxe_part1_vi.html |  | shared | LEGNAXE: Bí mật cuộc đại chiến Thiên Đàng | 1 | 0 | 2 / 2 / 0 |
-| Pages/apps/teacherlistsavailable.html |  | shared | Danh sách Giáo viàªn Sáºµn có - IVS Global Teacher Hub | 4 | 0 | 17 / 17 / 4 |
-| Pages/bang-gia-tham-khao-gvnn-ivs.html | Yes | shared | IVS JSC - Bảng Giá Dịch Vụ Giáo Viên Nước Ngoài | 7 | 3 | 30 / 30 / 3 |
+| Pages/apps/teacherlistsavailable.html |  | shared | Danh sách Giáo viàªn Sáºµn có - IVS Global Teacher Hub | 4 | 0 | 6 / 6 / 1 |
+| Pages/bang-gia-tham-khao-gvnn-ivs.html | Yes | shared | IVS Academy · Báo giá giáo viên | 7 | 3 | 0 / 0 / 0 |
 | Pages/blogs/IntlMastersHCMC.html |  | shared | — | 15 | 12 | 0 / 0 / 0 |
 | Pages/blogs/aboutkimballallenthomson.html |  | shared | à”ng Kimball Allen Thomson - IVS JSC | 20 | 1 | 0 / 0 / 0 |
 | Pages/blogs/aboutthepowertoinsprie.html |  | shared | Bà i đÄƒng IVS Academy: Infographic Xu Hưá»›ng Ngà nh & Nghiàªn... | 27 | 0 | 0 / 0 / 0 |
@@ -25,24 +25,24 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | Pages/blogs/blog-vneid-guide.html |  | shared | IVS JSC Blog - VNeID Level 2 Registration Guide for Forei... | 16 | 6 | 3 / 3 / 0 |
 | Pages/blogs/chinhsach2025ivs.html |  | shared | Dashboard TưÆ¡ng tác: CÆ¡ há»™i Chính sách cho IVS JSC 2025 | 15 | 4 | 0 / 0 / 0 |
 | Pages/blogs/eov2025.html |  | shared | English Olympics of Vietnam (EOV) 2025 - Sân ChÆ¡i Tiáº¿ng A... | 12 | 5 | 0 / 0 / 0 |
-| Pages/blogs/health-luvyoga.html |  | shared | IVS Healths - Sá»©c khỏe Thá»ƒ chạt · IVS JSC | 8 | 6 | 50 / 52 / 46 |
-| Pages/blogs/health-yensao.html |  | shared | IVS Healths - Sá»©c khỏe Thá»ƒ chạt · IVS JSC | 6 | 2 | 2 / 4 / 0 |
+| Pages/blogs/health-luvyoga.html |  | shared | IVS Healths - Sá»©c khỏe Thá»ƒ chạt · IVS JSC | 8 | 6 | 48 / 48 / 46 |
+| Pages/blogs/health-yensao.html |  | shared | IVS Healths - Sá»©c khỏe Thá»ƒ chạt · IVS JSC | 6 | 2 | 0 / 0 / 0 |
 | Pages/blogs/ivsjsc.html |  | shared | IVS JSC: Infographic Kiáº¿n tão TưÆ¡ng lai Giáo dục | 24 | 5 | 0 / 0 / 0 |
 | Pages/blogs/july2025ai.html |  | shared | Infographic: Cuá»™c Đua AI Toà n Cầu 2025 | 12 | 0 | 0 / 0 / 0 |
 | Pages/blogs/letstalkdongnai.html |  | shared | IVS Media - "Hà£y Nói" - Diá»…n đà n Tiáº¿ng nói Tuỗi trẻ Đổng Nai | 19 | 7 | 89 / 89 / 0 |
 | Pages/blogs/talktask-ivsuniversitieshcmc.html |  | shared | Talk & Task – Cộng đồng Tiếng Anh cho Sinh viên TP.HCM · ... | 13 | 3 | 58 / 58 / 28 |
-| Pages/bosungchungchi.html |  | shared | IVS - Chứng chỉ Sư phạm · IVS JSC | 9 | 6 | 27 / 29 / 0 |
+| Pages/bosungchungchi.html |  | shared | IVS - Chứng chỉ Sư phạm · IVS JSC | 9 | 6 | 25 / 25 / 0 |
 | Pages/careers/sale-website.html |  | shared | Tuyá»ƒn Dụng Thực Tập Sinh Sale Website - IVS Celestech | 18 | 1 | 0 / 0 / 0 |
 | Pages/careervn.html | Yes | shared | Cơ Hội Nghề Nghiệp & Tuyển Dụng - IVS JSC | 9 | 2 | 5 / 5 / 5 |
 | Pages/consulting.html |  | shared | — | 0 | 0 | 0 / 0 / 0 |
 | Pages/edtech.html |  | shared | — | 0 | 0 | 0 / 0 / 0 |
 | Pages/education.html |  | shared | — | 0 | 0 | 0 / 0 / 0 |
-| Pages/english-placement.html |  | shared | IVS English Placement Test · IVS JSC | 15 | 1 | 86 / 87 / 80 |
-| Pages/foreign-teacher-services.html | Yes | shared | Cung cấp Giáo viên Nước ngoài Chất lượng & Dịch vụ Work Permit · IVS JSC | 18 | 3 | 37 / 38 / 0 |
+| Pages/english-placement.html |  | shared | IVS English Placement Test · IVS JSC | 15 | 1 | 85 / 85 / 80 |
+| Pages/foreign-teacher-services.html | Yes | shared | IVS Academy · Tuyển giáo viên quốc tế | 18 | 4 | 0 / 0 / 0 |
 | Pages/games/htmlivsgame_memorymatch.html |  | shared | IVS Memory Match - Enhanced | 6 | 1 | 0 / 0 / 0 |
 | Pages/games/ivsgames.html |  | shared | IVS Games Arcade - Học Mà ChÆ¡i, ChÆ¡i Mà Học | 5 | 2 | 2 / 0 / 0 |
 | Pages/index.html |  | foundation | — | 0 | 0 | 0 / 0 / 0 |
-| Pages/international-partnership.html | Yes | shared | IVS Global Partnerships: Forging the Future of Education | 28 | 3 | 0 / 0 / 0 |
+| Pages/international-partnership.html | Yes | shared | IVS Global Partnerships: Forging the Future of Education | 22 | 3 | 0 / 0 / 0 |
 | Pages/it-hardware.html |  | shared | Phần Cứng Máy Tính & IoT Nền Tảng · IVS Academy | 22 | 8 | 0 / 0 / 0 |
 | Pages/it-network.html |  | shared | Mạng Máy Tính & An Toàn Số Nền Tảng · IVS Academy | 23 | 8 | 0 / 0 / 0 |
 | Pages/it-programming.html |  | shared | Lập Trình Scratch, Python, Web & AI Nền Tảng · IVS Academy | 23 | 9 | 0 / 0 / 0 |
@@ -62,22 +62,22 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | Pages/legal_consulting.html | Yes | shared | Tư Vấn Pháp Lý Chuyên Sâu · IVS JSC | 8 | 3 | 0 / 0 / 0 |
 | Pages/letstalkdongnai.html |  | shared | IVS Media - "Hãy Nói" - Diễn đàn Tiếng nói Tuổi trẻ Đồng Nai | 19 | 5 | 89 / 89 / 0 |
 | Pages/litigation_consulting.html | Yes | shared | Tư vấn Tranh tụng & Dân sự - IVS JSC | 8 | 1 | 5 / 5 / 5 |
-| Pages/lkmamnon.html | Yes | shared | IVS Academy - Liên kết Giáo dục Mầm non | 10 | 1 | 4 / 22 / 0 |
-| Pages/lkthcsthpt.html | Yes | shared | IVS Academy - Liên kết Giáo dục THCS & THPT · IVS JSC | 14 | 8 | 4 / 4 / 4 |
-| Pages/lktieuhoc.html | Yes | shared | IVS Academy - Liên kết Giáo dục Tiểu học | 8 | 4 | 0 / 3 / 0 |
-| Pages/lkttnn.html | Yes | shared | IVS Academy - Liên kết & Phát triển Trung tâm Ngoại ngữ | 12 | 2 | 0 / 0 / 0 |
+| Pages/lkmamnon.html | Yes | shared | IVS Academy · Liên kết mầm non | 10 | 1 | 0 / 0 / 0 |
+| Pages/lkthcsthpt.html | Yes | shared | IVS Academy - Liên kết Giáo dục THCS & THPT · IVS JSC | 14 | 8 | 0 / 0 / 0 |
+| Pages/lktieuhoc.html | Yes | shared | IVS Academy - Liên kết Giáo dục Tiểu học | 8 | 4 | 0 / 0 / 0 |
+| Pages/lkttnn.html | Yes | shared | IVS Academy - Liên kết & Phát triển Trung tâm Ngoại ngữ · IVS JSC | 12 | 3 | 0 / 0 / 0 |
 | Pages/non-profit.html | Yes | shared | IVS JSC - Sứ Mệnh Cộng Đồng & Phi Lợi Nhuận | 21 | 5 | 12 / 12 / 12 |
 | Pages/psb_introduction.html | Yes | shared | IVS - Pháp luật Doanh nghiệp (PSB) | 11 | 1 | 4 / 4 / 4 |
-| Pages/rnd-curriculum.html | Yes | shared | IVS E&D - Dòng chảy Tri thức · IVS JSC | 11 | 1 | 38 / 40 / 31 |
+| Pages/rnd-curriculum.html | Yes | shared | IVS E&D - Dòng chảy Tri thức · IVS JSC | 11 | 1 | 36 / 36 / 31 |
 | Pages/siunna.html |  | shared | Review Ngành Ngôn ngữ Anh SIU: So sánh & Đánh giá | 18 | 5 | 0 / 0 / 0 |
 | Pages/steambyivs.html |  | shared | Tầm Nhìn Giáo Dục STEAM của IVS - Kiến Tạo Tương Lai Sáng... | 0 | 0 | 4 / 4 / 0 |
 | Pages/tailieu.html |  | shared | Thư viện Tài liệu Giáo dục · IVS Academy | 6 | 1 | 0 / 0 / 0 |
-| Pages/teacher-lists-available.html | Yes | shared | IVS Global Teacher Hub - Danh sách Giáo viên | 3 | 0 | 11 / 11 / 3 |
-| Pages/teachertrain.html |  | shared | IVS Academy - Đào tạo Giáo viên Việt Nam · IVS JSC | 7 | 4 | 34 / 34 / 10 |
+| Pages/teacher-lists-available.html | Yes | shared | IVS Academy · Hồ sơ giáo viên | 3 | 1 | 0 / 0 / 0 |
+| Pages/teachertrain.html |  | shared | IVS Academy · Bồi dưỡng giáo viên | 6 | 5 | 0 / 0 / 0 |
 | Pages/tech_devices.html |  | shared | Laptop Nội Địa Nhật · IVS Celestech - Đặc Quyền Sinh Viên ĐHQG | 19 | 2 | 0 / 0 / 0 |
 | Pages/thanhlaptrungtam.html | Yes | shared | Tư vấn thành lập trung tâm · IVS Academy | 6 | 1 | 35 / 35 / 0 |
 | Pages/upskill.html | Yes | shared | Nâng cao Trình độ - IVS JSC | 15 | 1 | 0 / 0 / 0 |
-| Pages/webdesign.html |  | shared | IVS Celestech - Giải Pháp Website & Hệ Thống Số Toàn Diện | 36 | 23 | 0 / 0 / 0 |
+| Pages/webdesign.html |  | shared | IVS Celestech - Giải Pháp Website & Hệ Thống Số Toàn Diện | 36 | 19 | 0 / 0 / 0 |
 | Pages/website/website-englishcenter.html |  | foundation | Sunrise English Đồng Nai - Tiếng Anh thật, dùng được ngay | 23 | 11 | 0 / 0 / 0 |
 | Pages/website/website-gach.html |  | foundation | Gạch Việt Pro - Gạch lót nền, ốp tường cao cấp | 5 | 6 | 0 / 0 / 0 |
 | Pages/website/website-mau01.html |  | foundation | IVS Corporation - Nền tảng doanh nghiệp đa ngôn ngữ | 21 | 9 | 0 / 0 / 0 |
@@ -95,18 +95,18 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | components/cookie-consent.html |  | fragment | — | 1 | 1 | 0 / 0 / 0 |
 | components/fab-assistant.html |  | fragment | — | 0 | 0 | 0 / 0 / 0 |
 | components/fab-buttons.html |  | fragment | — | 0 | 0 | 0 / 0 / 0 |
-| components/footer.html |  | fragment | — | 5 | 33 | 0 / 0 / 0 |
+| components/footer.html |  | fragment | — | 5 | 32 | 0 / 0 / 0 |
 | components/header.html |  | fragment | — | 5 | 38 | 0 / 0 / 0 |
 | components/home-global-teacher-hub.html |  | fragment | — | 2 | 2 | 0 / 0 / 0 |
 | components/home-management-apps.html |  | fragment | — | 7 | 6 | 0 / 0 / 0 |
 | components/teacher-hub-ivs-services.html |  | fragment | — | 11 | 10 | 0 / 0 / 0 |
 | consulting.html | Yes | shared | We are ready to help and support · IVS JSC | 3 | 19 | 49 / 49 / 0 |
-| contact.html | Yes | shared | Liên Hệ - IVS JSC | 5 | 3 | 1 / 5 / 0 |
+| contact.html | Yes | shared | Liên hệ IVS Academy | 4 | 2 | 0 / 0 / 0 |
 | education.html | Yes | shared | Liên kết Giáo dục - IVS JSC | 9 | 7 | 0 / 0 / 0 |
 | fab-container.html |  | shared | — | 0 | 0 | 0 / 0 / 0 |
 | gallery.html | Yes | shared | Thư Viện Số & Hình Ảnh IVS | 9 | 5 | 0 / 0 / 0 |
 | hello.html |  | shared | Test | 1 | 0 | 0 / 0 / 0 |
-| index.html | Yes | shared | IVS Academy - Giải pháp giáo dục cho Trường học và Trung tâm | 22 | 59 | 0 / 0 / 0 |
+| index.html | Yes | shared | IVS Academy - Giải pháp giáo dục cho Trường học và Trung tâm | 22 | 58 | 0 / 0 / 0 |
 | ivs-global-teacher-hub.html | Yes | shared | Foreign Teacher Guide Vietnam · IVS Global Teacher Hub | 56 | 32 | 0 / 0 / 0 |
 | layout.html |  | shared | IVS JSC - Há»‡ Sinh Thái Giáo Dục, Công Nghá»‡ & Nhân Sự Toà n... | 0 | 1 | 0 / 0 / 0 |
 | learning-materials.html | Yes | shared | IVS Ecosystem Pitch Deck | 14 | 5 | 0 / 0 / 0 |
@@ -156,11 +156,11 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | Thiết kế website | /Pages/webdesign.html |
 | IVS Media | /Pages/ivsmedia.html |
 | Thiết bị công nghệ | /Pages/tech_devices.html |
-| IVS Learn – Nền tảng EdTech | https://ivslearning.io.vn/ |
-| CenterCareQuản lý lớp học và học phí | https://center.ivslearning.io.vn/login |
-| LearningCareGia đình theo dõi lịch học và tiến độ | https://care.ivslearning.io.vn/ |
-| IVS LMSDạy và học trực tuyến | https://lms.ivslearning.io.vn |
-| Aivy TeacherMatchKết nối trường học và giáo viên quốc tế | https://ivslearning.top/ |
+| Tư vấn IVS Learn | /#contact |
+| CenterCareQuản lý lớp học và học phí | https://centercareivs.web.app/login |
+| LearningCareGia đình theo dõi lịch học và tiến độ | https://learningcare.web.app/ |
+| IVS LMSTư vấn dạy và học trực tuyến | /#contact |
+| Aivy TeacherMatchKết nối trường học và giáo viên quốc tế | https://aivy-teachermatch.web.app/ |
 | Tài liệu học tập | /Pages/tailieu.html |
 | Thư viện hình ảnh | /gallery.html |
 | Tin tức và bài viết | /news-archive.html |

@@ -1,35 +1,77 @@
 [
-    {
-        "name": "Kimball Thomson",
-        "location": "Đồng Nai",
-        "nationality": "Hoa Kỳ",
-        "qualification": "Thạc sỹ MBA Viện Đại học California–Berkeley",
-        "specialization": "MBA (Quản trị Kinh doanh)",
-        "accent": "Anh-Mỹ",
-        "expectation": "",
-        "image": "/images/team/kimball-allen-thomson.jpg",
-        "profile_link": "https://ivsacademy.edu.vn/Blogs/aboutkimballallenthomson.html"
-    },
-    {
-        "name": "Rachid Bellafar",
-        "location": "Hồ Chí Minh",
-        "nationality": "Anh Quốc",
-        "qualification": "Thạc sỹ kỹ thuật - Kỹ sư Trường Đại Học LONDON METROPOLITAN",
-        "specialization": "Công nghệ máy tính",
-        "accent": "Anh-Anh",
-        "expectation": "",
-        "image": "/images/team/rachid-belferar.jpg",
-        "profile_link": null
-    },
-    {
-        "name": "Salma Nour",
-        "location": "Đồng Nai",
-        "nationality": "Ma Rốc",
-        "qualification": "Tiến Sỹ",
-        "specialization": "Văn Hóa Xã Hội , Ngôn Ngữ Anh",
-        "accent": "Anh-Mỹ",
-        "expectation": "",
-        "image": "/images/team/salma-mahzoum.jpg",
-        "profile_link": null
+  {
+    "name": "Kimball Thomson",
+    "location": "Đồng Nai",
+    "nationality": "Hoa Kỳ",
+    "qualification": "Thạc sỹ MBA Viện Đại học California–Berkeley",
+    "specialization": "MBA (Quản trị Kinh doanh)",
+    "accent": "Anh-Mỹ",
+    "expectation": "",
+    "image": "/images/team/kimball-allen-thomson.jpg",
+    "profile_link": "https://ivsacademy.edu.vn/Blogs/aboutkimballallenthomson.html",
+    "locales": {
+      "en": {
+        "nationality": "United States",
+        "qualification": "MBA, University of California, Berkeley",
+        "specialization": "Business administration",
+        "location": "Dong Nai"
+      },
+      "zh": {
+        "nationality": "美国",
+        "qualification": "加州大学伯克利分校工商管理硕士",
+        "specialization": "工商管理",
+        "location": "同奈"
+      }
     }
+  },
+  {
+    "name": "Rachid Bellafar",
+    "location": "Hồ Chí Minh",
+    "nationality": "Anh Quốc",
+    "qualification": "Thạc sỹ kỹ thuật - Kỹ sư Trường Đại Học LONDON METROPOLITAN",
+    "specialization": "Công nghệ máy tính",
+    "accent": "Anh-Anh",
+    "expectation": "",
+    "image": "/images/team/rachid-belferar.jpg",
+    "profile_link": null,
+    "locales": {
+      "en": {
+        "nationality": "United Kingdom",
+        "qualification": "Master of Engineering, London Metropolitan University",
+        "specialization": "Computer technology",
+        "location": "Ho Chi Minh City"
+      },
+      "zh": {
+        "nationality": "英国",
+        "qualification": "伦敦城市大学工程硕士",
+        "specialization": "计算机技术",
+        "location": "胡志明市"
+      }
+    }
+  },
+  {
+    "name": "Salma Nour",
+    "location": "Đồng Nai",
+    "nationality": "Ma Rốc",
+    "qualification": "Tiến Sỹ",
+    "specialization": "Văn Hóa Xã Hội , Ngôn Ngữ Anh",
+    "accent": "Anh-Mỹ",
+    "expectation": "",
+    "image": "/images/team/salma-mahzoum.jpg",
+    "profile_link": null,
+    "locales": {
+      "en": {
+        "nationality": "Morocco",
+        "qualification": "Doctorate",
+        "specialization": "Culture, society and English",
+        "location": "Dong Nai"
+      },
+      "zh": {
+        "nationality": "摩洛哥",
+        "qualification": "博士",
+        "specialization": "文化、社会与英语",
+        "location": "同奈"
+      }
+    }
+  }
 ]

@@ -62,6 +62,7 @@
   async function loadLocale(language) {
     var code = language === 'zh-CN' ? 'zh' : language;
     if (!['vi', 'en', 'zh'].includes(code)) code = 'vi';
+    if (window.langSystem?.translations?.[code]) return window.langSystem.translations[code];
     if (localeCache[code]) return localeCache[code];
 
     var response = await fetch('/lang/' + code + '.json');
@@ -70,12 +71,16 @@
     return localeCache[code];
   }
 
+  var translationRequest = 0;
+
   async function applyExperienceLanguage(language) {
     var code = language === 'zh-CN' ? 'zh' : language;
     if (!['vi', 'en', 'zh'].includes(code)) code = 'vi';
 
     try {
+      var request = ++translationRequest;
       var translations = await loadLocale(code);
+      if (request !== translationRequest) return;
       document.querySelectorAll('[data-lang-key]').forEach(function (element) {
         var key = element.getAttribute('data-lang-key');
         if (!Object.prototype.hasOwnProperty.call(translations, key)) return;
@@ -88,6 +93,10 @@
       });
 
       html.lang = normalizeLanguage(code);
+      document.querySelectorAll('[data-aria-key]').forEach(function (element) {
+        var label = translations[element.dataset.ariaKey];
+        if (label) element.setAttribute('aria-label', label);
+      });
       html.dataset.ivsLanguage = normalizeLanguage(code);
 
       var status = document.querySelector('.ivs-service-directory__status');

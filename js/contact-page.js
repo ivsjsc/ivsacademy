@@ -1,6 +1,10 @@
 'use strict';
 
 (function () {
+  function message(key) {
+    return window.translate(key, document.documentElement.lang.split("-")[0]);
+  }
+
   const RATE_LIMIT_MS = 5000;
   const MIN_TIME_TO_SUBMIT_MS = 2500;
   const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -26,11 +30,11 @@
   }
 
   function validate(values) {
-    if (!values.name) return 'Vui lòng nhập họ và tên.';
-    if (!values.email) return 'Vui lòng nhập email.';
-    if (!EMAIL_REGEX.test(values.email)) return 'Email không đúng định dạng.';
-    if (!values.phone) return 'Vui lòng nhập số điện thoại.';
-    if (!values.message) return 'Vui lòng nhập nội dung yêu cầu.';
+    if (!values.name) return message('enquiry_name');
+    if (!values.email) return message('enquiry_email');
+    if (!EMAIL_REGEX.test(values.email)) return message('enquiry_format');
+    if (!values.phone) return message('enquiry_phone');
+    if (!values.message) return message('enquiry_message');
     return '';
   }
 
@@ -63,7 +67,7 @@
     }
 
     if (!response.ok || result.success === false) {
-      throw new Error(result.error || 'Không thể gửi yêu cầu.');
+      throw new Error(result.error || message('enquiry_failed'));
     }
 
     return result;
@@ -85,7 +89,7 @@
 
       const now = Date.now();
       if (now - lastSubmitAt < RATE_LIMIT_MS) {
-        setStatus(formStatus, 'Bạn đang gửi quá nhanh. Vui lòng thử lại sau vài giây.', 'error');
+        setStatus(formStatus, message('enquiry_fast'), 'error');
         return;
       }
 
@@ -96,12 +100,12 @@
       const validationError = validate(payload);
 
       if (honeypot) {
-        setStatus(formStatus, 'Yêu cầu không hợp lệ.', 'error');
+        setStatus(formStatus, message('enquiry_invalid'), 'error');
         return;
       }
 
       if (startedAt > 0 && elapsedMs < MIN_TIME_TO_SUBMIT_MS) {
-        setStatus(formStatus, 'Vui lòng gửi lại yêu cầu sau vài giây.', 'error');
+        setStatus(formStatus, message('enquiry_wait'), 'error');
         return;
       }
 
@@ -113,18 +117,18 @@
       const endpoint = getEndpoint();
       if (!endpoint) {
         console.warn('[Contact] Missing CONTACT_FORM_ENDPOINT. Set it in /js/contact-config.js after deploying the Google Apps Script Web App.');
-        setStatus(formStatus, 'Không thể gửi yêu cầu lúc này. Vui lòng liên hệ trực tiếp qua email.', 'error');
+        setStatus(formStatus, message('enquiry_offline'), 'error');
         return;
       }
 
-      const originalText = submitButton?.textContent || 'Gửi Yêu Cầu';
+      const originalText = submitButton?.textContent || message('enquiry_submit');
       try {
         lastSubmitAt = now;
         if (submitButton) {
           submitButton.disabled = true;
-          submitButton.textContent = 'Đang gửi...';
+          submitButton.textContent = message('enquiry_sending');
         }
-        setStatus(formStatus, 'Đang gửi...', 'info');
+        setStatus(formStatus, message('enquiry_sending'), 'info');
 
         await submitToEndpoint(endpoint, {
           ...payload,
@@ -132,12 +136,12 @@
           userAgent: navigator.userAgent
         });
 
-        setStatus(formStatus, 'Cảm ơn bạn. IVS Academy đã nhận được yêu cầu và sẽ phản hồi sớm.', 'success');
+        setStatus(formStatus, message('enquiry_success'), 'success');
         contactForm.reset();
         if (startedAtInput) startedAtInput.value = String(Date.now());
       } catch (error) {
         console.error('[Contact] Submit failed:', error);
-        setStatus(formStatus, 'Không thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc liên hệ trực tiếp qua email.', 'error');
+        setStatus(formStatus, message('enquiry_retry'), 'error');
       } finally {
         if (submitButton) {
           submitButton.disabled = false;

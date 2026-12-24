@@ -65,9 +65,14 @@
     return article;
   }
 
+  function localizedProfile(teacher) {
+    const fields = teacher.locales?.[language()];
+    return fields ? { ...teacher, ...fields } : teacher;
+  }
+
   function render(list) {
     elements.container.replaceChildren();
-    list.forEach(function (teacher) { elements.container.appendChild(card(teacher)); });
+    list.forEach(function (teacher) { elements.container.appendChild(card(localizedProfile(teacher))); });
     elements.noResults.classList.toggle('hidden', list.length !== 0);
   }
 
@@ -75,7 +80,7 @@
     var query = normalized(elements.search.value);
     elements.clear.classList.toggle('hidden', !query);
     var matches = teachers.filter(function (teacher) {
-      return !query || normalized([teacher.name, teacher.nationality, teacher.specialization, teacher.location, teacher.qualification].join(' ')).includes(query);
+      return !query || normalized([...Object.values(teacher.locales?.[language()] || {}), teacher.name, teacher.nationality, teacher.specialization, teacher.location, teacher.qualification].join(' ')).includes(query);
     });
     render(matches);
   }
@@ -124,10 +129,10 @@
     window.addEventListener('languageChanged', filter);
 
     try {
-      var response = await fetch('/curriculum/data/teachers.json?v=20260821.6');
+      var response = await fetch('/curriculum/data/teachers.json?v=20261225.2');
       if (!response.ok) throw new Error('Teacher data request failed');
       teachers = await response.json();
-      render(teachers);
+      filter();
     } catch (error) {
       elements.noResults.classList.remove('hidden');
       console.warn('[IVS Teachers]', error.message);
