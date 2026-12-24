@@ -22,14 +22,14 @@ function ensureExperienceFoundation() {
     if (!document.querySelector('link[data-ivs-experience]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/css/experience.css?v=20260821.6';
+        stylesheet.href = '/css/experience.css?v=20261225.1';
         stylesheet.dataset.ivsExperience = '2026';
         document.head.appendChild(stylesheet);
     }
 
     if (!document.querySelector('script[data-ivs-experience]') && !window.__IVS_EXPERIENCE_INITIALIZED__) {
         const script = document.createElement('script');
-        script.src = '/js/experience.js?v=20260821.6';
+        script.src = '/js/experience.js?v=20261225.1';
         script.defer = true;
         script.dataset.ivsExperience = '2026';
         document.head.appendChild(script);
@@ -283,7 +283,7 @@ async function loadCommonComponents() {
     }
     // Sử dụng đường dẫn Root-Relative Path
     const components = [
-        { id: 'header-placeholder', url: '/components/header.html?v=20260821.7', controller: window.IVSHeaderController },
+        { id: 'header-placeholder', url: '/components/header.html?v=20261225.1', controller: window.IVSHeaderController },
         // Giả định IVSFabController từ fabController.js đã định nghĩa
         { id: 'fab-container-placeholder', url: '/ai/components/fab-container.html?v=20260821.6', controller: window.IVSFabController },
         // Cookie consent component - site-wide privacy / cookie banner

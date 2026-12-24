@@ -40,8 +40,6 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
     <!-- Responsive Hero Image Preload for LCP Optimization -->
-    <link rel="preload" as="image" href="/images/banners/ivsacademy.banner-mobile.png" media="(max-width: 767px)" />
-    <link rel="preload" as="image" href="/images/banners/ivsacademy.banner.png" media="(min-width: 768px)" />
 
     <!-- Compiled Stylesheets (No Tailwind Play CDN in Production) -->
     <link rel="stylesheet" href="/css/tailwind.css" />
@@ -79,17 +77,8 @@
     }
     </script>
 
+    <link rel="stylesheet" href="/css/experience.css?v=20261225.1" data-ivs-experience="2026">
     <style>
-        :root { --header-height: 4rem; }
-        @media (max-width: 767px) { :root { --header-height: 4rem; } }
-        body { margin: 0; background: #070B18; color: #F8FAFC; font-family: 'Be Vietnam Pro', sans-serif; padding-top: var(--header-height); }
-        .hero-section { min-height: calc(100vh - var(--header-height)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-        .hero-background { position: absolute; inset: 0; z-index: 0; }
-        .hero-background img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
-        .hero-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-        .hero-overlay--mobile { background: linear-gradient(to bottom, rgba(2, 9, 28, 0.85), rgba(3, 17, 49, 0.60), rgba(2, 10, 30, 0.15)); }
-        .hero-overlay--desktop { background: linear-gradient(180deg, rgba(7,11,24,0.1) 0%, rgba(7,11,24,0.2) 55%, rgba(7,11,24,0.45) 100%); }
-        .hero-section::before { display: none !important; }
         .section-padding { padding: 5rem 1.5rem; }
         @media (min-width: 768px) { .section-padding { padding: 7rem 3rem; } }
         .soft-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.5rem; transition: all 0.3s ease; }
@@ -98,75 +87,113 @@
         .btn-primary:hover { background: linear-gradient(135deg, #1D4ED8, #1E40AF); transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.5); }
         .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; background: rgba(255, 255, 255, 0.08); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.15); font-weight: 600; padding: 0.875rem 2rem; border-radius: 0.875rem; transition: all 0.3s ease; }
         .btn-secondary:hover { background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
-        .btn-tech { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; background: linear-gradient(135deg, #06B6D4, #0E7490); color: #ECFEFF; border: 1px solid rgba(103, 232, 249, 0.7); font-weight: 800; padding: 0.875rem 2rem; border-radius: 0.875rem; transition: all 0.3s ease; box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.45); }
-        .btn-tech:hover { background: linear-gradient(135deg, #22D3EE, #0891B2); transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(34, 211, 238, 0.55); }
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
         .focus\:not-sr-only:focus { position: fixed; top: 1rem; left: 1rem; width: auto; height: auto; padding: 1rem 1.5rem; background: #2563EB; color: #fff; z-index: 9999; border-radius: 0.5rem; clip: auto; }
     </style>
 </head>
 
-<body class="bg-ivs-bg text-ivs-text-primary font-sans antialiased">
+<body class="academy-home bg-ivs-bg text-ivs-text-primary font-sans antialiased">
     <!-- Accessibility Skip Link -->
-    <a href="#main-content" class="sr-only focus:not-sr-only">Bỏ qua đến nội dung chính</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only"><span data-lang-key="ux_academy_skip">Bỏ qua đến nội dung chính</span></a>
 
     <!-- Header Component Placeholder -->
-    <header id="header-placeholder"></header>
+    <div id="header-placeholder"></div>
 
     <main id="main-content">
-        <!-- 1. Hero Section -->
-        <section class="hero-section text-center px-4 relative">
-            <!-- Responsive Hero Background with Art Direction -->
-            <div class="hero-background">
-                <picture>
-                    <source
-                        media="(max-width: 767px)"
-                        srcset="/images/banners/ivsacademy.banner-mobile.png"
-                    />
-                    <source
-                        media="(min-width: 768px)"
-                        srcset="/images/banners/ivsacademy.banner.png"
-                    />
-                    <img
-                        src="/images/banners/ivsacademy.banner.png"
-                        alt=""
-                        fetchpriority="high"
-                    />
-                </picture>
-            </div>
-            
-            <!-- Text Safe Area Overlay -->
-            <div class="hero-overlay hero-overlay--mobile md:hidden"></div>
-            <div class="hero-overlay hero-overlay--desktop hidden md:block"></div>
-            
-            <!-- Hero Content -->
-            <div class="max-w-4xl mx-auto z-10 py-16 relative" data-aos="fade-up">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm font-semibold tracking-wide uppercase mb-6" data-lang-key="home26_hero_eyebrow">
-                    IVS Academy · Giải pháp giáo dục
-                </span>
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6" data-lang-key="home26_hero_title">
-                    Giải pháp giáo dục dành cho trường học, trung tâm và tổ chức đào tạo
-                </h1>
-                <p class="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed mb-10" data-lang-key="home26_hero_desc">
-                    IVS Academy cung cấp chương trình đào tạo, giáo viên, hoạt động giáo dục và các mô hình hợp tác phù hợp với nhu cầu của từng đơn vị.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <a href="#contact" class="btn-primary w-full sm:w-auto">
-                        <i class="fas fa-paper-plane" aria-hidden="true"></i>
-                        <span data-lang-key="home26_cta_consult">Đăng ký tư vấn giáo dục</span>
-                    </a>
-                    <a href="#programs" class="btn-secondary w-full sm:w-auto">
-                        <i class="fas fa-book-open" aria-hidden="true"></i>
-                        <span data-lang-key="home26_cta_programs">Khám phá chương trình</span>
-                    </a>
-                    <a href="https://ivstech.store" class="btn-tech w-full sm:w-auto" target="_blank" rel="noopener noreferrer" aria-label="Truy cập IVS Tech, mở trong tab mới">
-                        <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                        <span data-lang-key="home26_cta_ivstech">IVS Tech</span>
-                    </a>
+
+        <section class="academy-intro">
+            <div class="academy-wrap academy-split">
+                <div>
+                    <strong class="academy-label">IVS Academy</strong>
+                    <h1><span data-lang-key="ux_academy_headline">Cùng nhà trường xây dựng chương trình học</span></h1>
+                    <p><span data-lang-key="ux_academy_intro">IVS Academy cùng trường học, trung tâm ngoại ngữ và tổ chức giáo dục thiết kế chương trình, bố trí giáo viên quốc tế và đánh giá kết quả học tập.</span></p>
+                    <a class="academy-action" href="#contact"><span data-lang-key="home26_cta_consult">Đăng ký tư vấn giáo dục</span> ↗</a>
+                    <a class="academy-more" href="#service-directory"><span data-lang-key="ux_nav_all_services">Tất cả dịch vụ</span> ↓</a>
                 </div>
+                <figure>
+                    <img src="/images/pages/albums/2024thcsth.jpg" width="1280" height="972" fetchpriority="high" alt="">
+                    <figcaption><span data-lang-key="ux_academy_activity">Hoạt động tại THCS Tân Hiệp</span></figcaption>
+                </figure>
             </div>
         </section>
-
-        <!-- 2. Complete service directory -->
+        <nav class="academy-wrap academy-paths">
+            <a href="#programs"><span data-lang-key="ux_academy_school">Trường học</span></a>
+            <a href="/Pages/lkttnn.html"><span data-lang-key="ux_academy_centre">Trung tâm ngoại ngữ</span></a>
+            <a href="/Pages/international-partnership.html"><span data-lang-key="ux_academy_org">Tổ chức giáo dục</span></a>
+            <a href="/ivs-global-teacher-hub" lang="en">International teachers</a>
+        </nav>
+        <section class="academy-wrap academy-block" id="programs">
+            <h2><span data-lang-key="ux_academy_solutions">Giải pháp giáo dục</span></h2>
+            <div class="academy-grid">
+                <article>
+                    <small>01</small>
+                    <h3><span data-lang-key="ux_academy_k12">Liên kết từ mầm non đến THPT</span></h3>
+                    <a href="/Pages/lkmamnon.html"><span data-lang-key="ux_link_preschool">Liên kết Mầm non</span></a>
+                    <a href="/Pages/lktieuhoc.html"><span data-lang-key="ux_link_primary">Liên kết Tiểu học</span></a>
+                    <a href="/Pages/lkthcsthpt.html"><span data-lang-key="ux_link_secondary">Liên kết THCS & THPT</span></a>
+                </article>
+                <article>
+                    <small>02</small>
+                    <h3><span data-lang-key="ux_academy_english">Tiếng Anh và đánh giá năng lực</span></h3>
+                    <a href="/Pages/lkttnn.html"><span data-lang-key="ux_link_language_centers">Liên kết Trung tâm Ngoại ngữ</span></a>
+                    <a href="/Pages/english-placement.html"><span data-lang-key="ux_link_placement">Kiểm tra năng lực tiếng Anh</span></a>
+                </article>
+                <article>
+                    <small>03</small>
+                    <h3><span data-lang-key="ux_academy_steam">STEAM, kỹ năng sống và công nghệ</span></h3>
+                    <a href="/Pages/steambyivs.html">STEAM by IVS</a>
+                    <a href="/Pages/ivslifeminds.html"><span data-lang-key="ux_link_lifeminds">IVS LifeMinds</span></a>
+                    <a href="/Pages/it-robotics.html"><span data-lang-key="ux_link_robotics">Robotics và STEM</span></a>
+                    <a href="/Pages/it-training.html"><span data-lang-key="ux_link_it_training">Đào tạo IT tổng quan</span></a>
+                </article>
+                <article>
+                    <small>04</small>
+                    <h3><span data-lang-key="ux_academy_staff">Tuyển dụng và bồi dưỡng giáo viên quốc tế</span></h3>
+                    <a href="/Pages/teacher-lists-available.html"><span data-lang-key="ux_link_teacher_directory">Danh sách giáo viên</span></a>
+                    <a href="/Pages/teachertrain.html"><span data-lang-key="ux_link_teacher_training">Đào tạo giáo viên</span></a>
+                    <a href="#contact"><span data-lang-key="ux_academy_recruit">Tuyển giáo viên quốc tế</span></a>
+                </article>
+                <article>
+                    <small>05</small>
+                    <h3><span data-lang-key="ux_academy_research">Phát triển chương trình học</span></h3>
+                    <a href="/Pages/rnd-curriculum.html"><span data-lang-key="ux_link_curriculum">R&D chương trình và giáo trình</span></a>
+                    <a href="/Pages/tailieu.html"><span data-lang-key="ux_link_learning_materials">Tài liệu học tập</span></a>
+                </article>
+                <article>
+                    <small>06</small>
+                    <h3><span data-lang-key="ux_academy_partnership">Tư vấn và hợp tác quốc tế</span></h3>
+                    <a href="/Pages/thanhlaptrungtam.html"><span data-lang-key="ux_link_center_setup">Thành lập trung tâm</span></a>
+                    <a href="/Pages/international-partnership.html"><span data-lang-key="ux_link_international">Hợp tác quốc tế</span></a>
+                </article>
+            </div>
+        </section>
+        <section class="academy-paper">
+            <div class="academy-wrap academy-block">
+                <h2><span data-lang-key="ux_academy_field">Hoạt động tại trường</span></h2>
+                <div class="academy-projects">
+                    <a href="/Pages/lkthcsthpt.html"><img loading="lazy" width="1280" height="972" src="/images/pages/albums/2024thcspt.jpg" alt=""><span data-lang-key="ux_academy_phuoc">THCS Phước Thái</span></a>
+                    <a href="/gallery.html"><img loading="lazy" width="1280" height="972" src="/images/pages/albums/2024thcsth.jpg" alt=""><span data-lang-key="ux_academy_tan">THCS Tân Hiệp</span></a>
+                </div>
+                <h2><span data-lang-key="home26_process_eyebrow">Quy trình triển khai</span></h2>
+                <ol class="academy-steps">
+                    <li><h3><span data-lang-key="home26_process_1_title">Khảo sát nhu cầu</span></h3><span data-lang-key="home26_process_1_desc">Làm rõ hiện trạng, đối tượng học và mục tiêu đào tạo của đơn vị.</span></li>
+                    <li><h3><span data-lang-key="home26_process_2_title">Xây dựng đề xuất</span></h3><span data-lang-key="home26_process_2_desc">Thiết kế mô hình, lộ trình, chương trình và kế hoạch nhân sự phù hợp.</span></li>
+                    <li><h3><span data-lang-key="home26_process_3_title">Bàn giao và triển khai</span></h3><span data-lang-key="home26_process_3_desc">Thống nhất phạm vi, bàn giao nguồn lực và vận hành theo kế hoạch đã duyệt.</span></li>
+                    <li><h3><span data-lang-key="home26_process_4_title">Theo dõi và báo cáo</span></h3><span data-lang-key="home26_process_4_desc">Đánh giá định kỳ, hỗ trợ chuyên môn và cập nhật tiến độ cho các bên liên quan.</span></li>
+                </ol>
+            </div>
+        </section>
+        <section class="academy-wrap academy-block">
+            <h2><span data-lang-key="ux_academy_platforms">Công nghệ cho dạy và học</span></h2>
+            <div class="academy-products">
+                <a href="https://ivslearning.io.vn/"><strong>IVS Learn</strong><span data-lang-key="ux_academy_learn">Khám phá các nền tảng giáo dục IVS</span></a>
+                <a href="https://center.ivslearning.io.vn/login"><strong>CenterCare</strong><span data-lang-key="ux_academy_center">Quản lý lớp học và học phí</span></a>
+                <a href="https://care.ivslearning.io.vn/"><strong>LearningCare</strong><span data-lang-key="ux_academy_care">Gia đình theo dõi lịch học và tiến độ</span></a>
+                <a href="https://lms.ivslearning.io.vn"><strong>IVS LMS</strong><span data-lang-key="ux_academy_lms">Dạy và học trực tuyến</span></a>
+                <a href="https://ivslearning.top/"><strong>Aivy TeacherMatch</strong><span data-lang-key="ux_academy_match">Kết nối trường học và giáo viên quốc tế</span></a>
+            </div>
+            <a class="academy-email" href="#contact"><span data-lang-key="home26_cta_consult">Đăng ký tư vấn giáo dục</span> →</a>
+        </section>
         <section class="ivs-service-directory section-padding" id="service-directory" aria-labelledby="service-directory-title">
             <div class="max-w-6xl mx-auto">
                 <div class="ivs-service-directory__header">
@@ -183,7 +210,7 @@
                 </div>
 
                 <div class="ivs-service-groups">
-                    <details class="ivs-service-group" open>
+                    <details class="ivs-service-group">
                         <summary><span class="ivs-service-group__icon"><i class="fas fa-school" aria-hidden="true"></i></span><span data-lang-key="ux_group_education">Liên kết giáo dục</span></summary>
                         <div class="ivs-service-links">
                             <a class="ivs-service-link" href="/Pages/lkmamnon.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_preschool">Liên kết Mầm non</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -192,22 +219,26 @@
                             <a class="ivs-service-link" href="/Pages/lkttnn.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_language_centers">Liên kết Trung tâm Ngoại ngữ</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/english-placement.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_placement">Kiểm tra năng lực tiếng Anh</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/international-partnership.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_international">Hợp tác quốc tế</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/Pages/steambyivs.html"><span class="ivs-service-link__title">STEAM by IVS</span></a>
+                            <a class="ivs-service-link" href="/Pages/upskill.html"><span class="ivs-service-link__title" data-lang-key="nav_solutions_upskill">Nâng cao Trình độ</span></a>
                         </div>
                     </details>
 
-                    <details class="ivs-service-group" open>
+                    <details class="ivs-service-group">
                         <summary><span class="ivs-service-group__icon"><i class="fas fa-chalkboard-user" aria-hidden="true"></i></span><span data-lang-key="ux_group_teachers">Giáo viên và chương trình</span></summary>
                         <div class="ivs-service-links">
-                            <a class="ivs-service-link" href="/ivs-global-teacher-hub"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_foreign_teachers">Giáo viên quốc tế</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/ivs-global-teacher-hub"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" lang="en">Global Teacher Hub</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/teacher-lists-available.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_teacher_directory">Danh sách giáo viên</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/foreign-teacher-services.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_work_permit">Hồ sơ và giấy phép lao động</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/teachertrain.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_teacher_training">Đào tạo giáo viên</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/rnd-curriculum.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_curriculum">R&amp;D chương trình và giáo trình</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/ivslifeminds.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_lifeminds">IVS LifeMinds</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/Pages/bosungchungchi.html"><span class="ivs-service-link__title" data-lang-key="ux_academy_certificate">Chứng chỉ sư phạm</span></a>
+                            <a class="ivs-service-link" href="/Pages/bang-gia-tham-khao-gvnn-ivs.html"><span class="ivs-service-link__title" data-lang-key="nav_solutions_pricing">Bảng giá</span></a>
                         </div>
                     </details>
 
-                    <details class="ivs-service-group" open>
+                    <details class="ivs-service-group">
                         <summary><span class="ivs-service-group__icon"><i class="fas fa-microchip" aria-hidden="true"></i></span><span data-lang-key="ux_group_digital">Công nghệ và kỹ năng số</span></summary>
                         <div class="ivs-service-links">
                             <a class="ivs-service-link" href="/Pages/it-training.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_it_training">Đào tạo IT tổng quan</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -217,23 +248,32 @@
                             <a class="ivs-service-link" href="/Pages/it-software.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_software">Phần mềm và ứng dụng</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/it-network.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_network">Mạng máy tính và bảo mật</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="https://ivstech.store/" target="_blank" rel="noopener noreferrer" data-search="IVS Tech website web app CRM AI automation chuyển đổi số"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_ivstech">IVS Tech và chuyển đổi số</span></span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/Pages/ivscelestech.html"><span class="ivs-service-link__title" data-lang-key="nav_solutions_edtech">Công nghệ GD</span></a>
+                            <a class="ivs-service-link" href="/Pages/webdesign.html"><span class="ivs-service-link__title" data-lang-key="ux_academy_web">Thiết kế website</span></a>
+                            <a class="ivs-service-link" href="/Pages/ivsmedia.html"><span class="ivs-service-link__title">IVS Media</span></a>
+                            <a class="ivs-service-link" href="/Pages/tech_devices.html"><span class="ivs-service-link__title" data-lang-key="ux_academy_devices">Thiết bị công nghệ</span></a>
                         </div>
                     </details>
 
-                    <details class="ivs-service-group" open>
+                    <details class="ivs-service-group">
                         <summary><span class="ivs-service-group__icon"><i class="fas fa-folder-open" aria-hidden="true"></i></span><span data-lang-key="ux_group_resources">Tài nguyên và ứng dụng</span></summary>
                         <div class="ivs-service-links">
-                            <a class="ivs-service-link" href="https://ivslearning.io.vn/" target="_blank" rel="noopener noreferrer" data-search="IVS Learn EdTech LMS CenterCare LearningCare TeacherMatch học trực tuyến"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_ivslearning">IVS Learn – Nền tảng EdTech</span></span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                            <a class="ivs-service-link" href="/learning-materials.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_learning_materials">Tài liệu học tập</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="https://ivslearning.io.vn/" target="_blank" rel="noopener noreferrer" data-search="IVS Learn EdTech"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_ivslearning">IVS Learn – Nền tảng EdTech</span></span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="https://center.ivslearning.io.vn/login"><span class="ivs-service-link__copy"><strong class="ivs-service-link__title">CenterCare</strong><span class="ivs-service-link__meta"><span data-lang-key="ux_academy_center">Quản lý lớp học và học phí</span></span></span></a>
+                            <a class="ivs-service-link" href="https://care.ivslearning.io.vn/"><span class="ivs-service-link__copy"><strong class="ivs-service-link__title">LearningCare</strong><span class="ivs-service-link__meta"><span data-lang-key="ux_academy_care">Gia đình theo dõi lịch học và tiến độ</span></span></span></a>
+                            <a class="ivs-service-link" href="https://lms.ivslearning.io.vn"><span class="ivs-service-link__copy"><strong class="ivs-service-link__title">IVS LMS</strong><span class="ivs-service-link__meta"><span data-lang-key="ux_academy_lms">Dạy và học trực tuyến</span></span></span></a>
+                            <a class="ivs-service-link" href="https://ivslearning.top/"><span class="ivs-service-link__copy"><strong class="ivs-service-link__title">Aivy TeacherMatch</strong><span class="ivs-service-link__meta"><span data-lang-key="ux_academy_match">Kết nối trường học và giáo viên quốc tế</span></span></span></a>
+                            <a class="ivs-service-link" href="/Pages/tailieu.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_learning_materials">Tài liệu học tập</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/gallery.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_gallery">Thư viện hình ảnh</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/news-archive.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_news">Tin tức và bài viết</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/apps/story/"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_stories">Kho truyện</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="https://games.ivstech.store" target="_blank" rel="noopener noreferrer"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_games">IVS Games</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/Pages/apps/ivsapps.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_apps">IVS Apps</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/Pages/letstalkdongnai.html"><span class="ivs-service-link__title">Hãy Nói · Đồng Nai</span></a>
                         </div>
                     </details>
 
-                    <details class="ivs-service-group" open>
+                    <details class="ivs-service-group">
                         <summary><span class="ivs-service-group__icon"><i class="fas fa-building" aria-hidden="true"></i></span><span data-lang-key="ux_group_organization">Doanh nghiệp và hỗ trợ</span></summary>
                         <div class="ivs-service-links">
                             <a class="ivs-service-link" href="/about.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_about">Về IVS Academy</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
@@ -242,406 +282,98 @@
                             <a class="ivs-service-link" href="/Pages/careervn.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_careers">Cơ hội nghề nghiệp</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="/profile-company-ivsjsc.html"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_profile">Hồ sơ năng lực</span></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                             <a class="ivs-service-link" href="https://dongnaicity.com.vn/" target="_blank" rel="noopener noreferrer" data-search="Đồng Nai City bất động sản real estate marketplace mua bán cho thuê"><span class="ivs-service-link__copy"><span class="ivs-service-link__title" data-lang-key="ux_link_dongnaicity">Đồng Nai City – Nền tảng bất động sản</span></span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                            <a class="ivs-service-link" href="/Pages/non-profit.html"><span class="ivs-service-link__title" data-lang-key="nav_non_profit">Phi lợi nhuận</span></a>
+                            <a class="ivs-service-link" href="/Pages/psb_introduction.html"><span class="ivs-service-link__title" data-lang-key="nav_services_legal_corporate">Luật Doanh nghiệp</span></a>
+                            <a class="ivs-service-link" href="/Pages/litigation_consulting.html"><span class="ivs-service-link__title" data-lang-key="nav_services_legal_civil">Pháp luật Dân sự</span></a>
+                            <a class="ivs-service-link" href="/Pages/ivscelestech-tcnoithat.html"><span class="ivs-service-link__title" data-lang-key="ux_academy_interiors">Thiết kế nội thất</span></a>
                         </div>
                     </details>
                 </div>
                 <div class="ivs-service-directory__empty" data-lang-key="ux_services_empty">Không tìm thấy dịch vụ phù hợp. Hãy thử một từ khóa khác hoặc liên hệ IVS để được tư vấn.</div>
             </div>
         </section>
+        <div class="academy-wrap academy-paths"><a href="/Pages/tailieu.html"><span data-lang-key="ux_link_learning_materials">Tài liệu học tập</span></a><a href="/news-archive.html"><span data-lang-key="ux_link_news">Tin tức và bài viết</span></a><a href="/gallery.html"><span data-lang-key="ux_link_gallery">Thư viện hình ảnh</span></a><a href="/ivs-global-teacher-hub" lang="en">Global Teacher Hub</a></div>
+        <div id="home-global-teacher-hub-placeholder" lang="en">
+<section id="home-global-teacher-hub" class="section-padding relative overflow-hidden border-t border-white/5 bg-slate-950/70" aria-labelledby="home-global-teacher-hub-title">
+  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+    <div class="absolute -top-24 right-0 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
+  </div>
 
-        <!-- 3. Target Audience Section -->
-        <section class="section-padding bg-slate-950/60 border-t border-white/5">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16" data-aos="fade-up">
-                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white mb-4" data-lang-key="home26_audience_title">Đối tượng khách hàng và đối tác đồng hành</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto" data-lang-key="home26_audience_desc">IVS Academy đáp ứng linh hoạt các yêu cầu chuyên môn cho từng mô hình tổ chức giáo dục.</p>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <div class="soft-card p-8 text-left" data-aos="fade-up" data-aos-delay="100">
-                        <div class="w-14 h-14 rounded-2xl bg-blue-600/20 flex items-center justify-center text-blue-400 text-2xl mb-6">
-                            <i class="fas fa-school" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3" data-lang-key="home26_audience_school_title">Trường học từ Mầm non đến THPT</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed" data-lang-key="home26_audience_school_desc">Tích hợp chương trình tiếng Anh tăng cường, STEAM, kỹ năng sống và đội ngũ giáo viên quốc tế chuyên nghiệp.</p>
-                    </div>
-                    <div class="soft-card p-8 text-left" data-aos="fade-up" data-aos-delay="200">
-                        <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 flex items-center justify-center text-emerald-400 text-2xl mb-6">
-                            <i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3" data-lang-key="home26_audience_center_title">Trung tâm Ngoại ngữ</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed" data-lang-key="home26_audience_center_desc">Chuyển giao bộ giáo trình chuẩn hóa, đánh giá năng lực đầu vào và tư vấn giải pháp vận hành đào tạo tối ưu.</p>
-                    </div>
-                    <div class="soft-card p-8 text-left" data-aos="fade-up" data-aos-delay="300">
-                        <div class="w-14 h-14 rounded-2xl bg-purple-600/20 flex items-center justify-center text-purple-400 text-2xl mb-6">
-                            <i class="fas fa-building" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-xl font-bold text-white mb-3" data-lang-key="home26_audience_org_title">Tổ chức giáo dục và doanh nghiệp</h3>
-                        <p class="text-slate-400 text-sm leading-relaxed" data-lang-key="home26_audience_org_desc">Đào tạo nâng cao năng lực, tư vấn thành lập trung tâm và hợp tác triển khai các dự án giáo dục cộng đồng.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <div class="max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center">
+    <div data-aos="fade-right">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-[0.14em] mb-5">
+        <i class="fas fa-earth-asia" aria-hidden="true"></i>
+        For Foreign Teachers &amp; Expats
+      </span>
 
-        <!-- 4. Educational Programs Section -->
-        <section id="programs" class="section-padding relative">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16" data-aos="fade-up">
-                    <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider" data-lang-key="home26_programs_eyebrow">Chương trình đào tạo</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4" data-lang-key="home26_programs_title">Giải pháp liên kết giáo dục K–12</h2>
-                    <p class="text-slate-400 max-w-2xl mx-auto" data-lang-key="home26_programs_desc">Được nghiên cứu theo định hướng quốc tế và điều chỉnh phù hợp với mục tiêu phát triển năng lực học sinh.</p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="soft-card p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
-                        <div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-pink-500/20 text-pink-300" data-lang-key="home26_level_preschool">Mầm non</span>
-                            <h3 class="text-lg font-bold text-white mt-4 mb-3" data-lang-key="ux_link_preschool">Liên kết Mầm non</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-lang-key="home26_preschool_desc">Giáo dục sớm, phát triển phản xạ tiếng Anh tự nhiên và năng lực cảm nhận cho trẻ từ 3–6 tuổi.</p>
-                        </div>
-                        <a href="/Pages/lkmamnon.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                                <span data-lang-key="home26_view_details">Xem chi tiết</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="soft-card p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
-                        <div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-500/20 text-blue-300" data-lang-key="home26_level_primary">Tiểu học</span>
-                            <h3 class="text-lg font-bold text-white mt-4 mb-3" data-lang-key="ux_link_primary">Liên kết Tiểu học</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-lang-key="home26_primary_desc">Chương trình tiếng Anh tích hợp, STEAM thực hành và nền tảng ngôn ngữ phù hợp với lứa tuổi.</p>
-                        </div>
-                        <a href="/Pages/lktieuhoc.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                                <span data-lang-key="home26_view_details">Xem chi tiết</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="soft-card p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
-                        <div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300" data-lang-key="home26_level_secondary">THCS và THPT</span>
-                            <h3 class="text-lg font-bold text-white mt-4 mb-3" data-lang-key="ux_link_secondary">Liên kết THCS và THPT</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-lang-key="home26_secondary_desc">Tiếng Anh học thuật, định hướng chứng chỉ quốc tế và phát triển kỹ năng toàn cầu.</p>
-                        </div>
-                        <a href="/Pages/lkthcsthpt.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                                <span data-lang-key="home26_view_details">Xem chi tiết</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="soft-card p-6 flex flex-col justify-between" data-aos="fade-up" data-aos-delay="400">
-                        <div>
-                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300" data-lang-key="home26_level_center">Trung tâm</span>
-                            <h3 class="text-lg font-bold text-white mt-4 mb-3" data-lang-key="ux_link_language_centers">Trung tâm Ngoại ngữ</h3>
-                            <p class="text-slate-400 text-xs leading-relaxed mb-6" data-lang-key="home26_center_program_desc">Chương trình giảng dạy, học liệu đánh giá và giải pháp nhân sự phù hợp với mô hình trung tâm.</p>
-                        </div>
-                        <a href="/Pages/lkttnn.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                                <span data-lang-key="home26_view_details">Xem chi tiết</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <h2 id="home-global-teacher-hub-title" class="text-3xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight mb-5">
+        IVS Global Teacher Hub
+      </h2>
 
-        <!-- 4. Teacher Services Section -->
-        <section class="section-padding bg-slate-950/80 border-t border-b border-white/5">
-            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div data-aos="fade-right">
-                    <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider" data-lang-key="home26_teachers_eyebrow">Giải pháp giáo viên</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-6" data-lang-key="home26_teachers_title">Cung ứng và quản lý giáo viên quốc tế</h2>
-                    <p class="text-slate-300 leading-relaxed mb-6" data-lang-key="home26_teachers_desc">TeacherMatch kết nối các đơn vị giáo dục với giáo viên quốc tế phù hợp, đồng thời hỗ trợ hồ sơ, tập huấn và quản lý chất lượng trong quá trình hợp tác.</p>
-                    <ul class="space-y-3 text-slate-300 mb-8">
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-400" aria-hidden="true"></i><span data-lang-key="home26_teacher_bullet_1">Hồ sơ chuyên môn và pháp lý được kiểm tra theo yêu cầu của từng vị trí</span></li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-400" aria-hidden="true"></i><span data-lang-key="home26_teacher_bullet_2">Hỗ trợ thủ tục giấy phép lao động và hồ sơ liên quan</span></li>
-                        <li class="flex items-center gap-3"><i class="fas fa-check-circle text-emerald-400" aria-hidden="true"></i><span data-lang-key="home26_teacher_bullet_3">Theo dõi chất lượng và phối hợp phương án nhân sự thay thế khi cần</span></li>
-                    </ul>
-                    <div class="flex flex-wrap gap-4">
-                        <a href="https://ivslearning.top/" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                            <i class="fas fa-user-tie" aria-hidden="true"></i><span data-lang-key="home26_teacher_cta">Đăng ký nhu cầu giáo viên</span>
-                        </a>
-                        <a href="/Pages/foreign-teacher-services.html" class="btn-secondary">
-                            <span data-lang-key="home26_legal_cta">Xem dịch vụ hồ sơ pháp lý</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="soft-card p-8 text-center" data-aos="fade-left">
-                    <i class="fas fa-globe-americas text-6xl text-emerald-400 mb-6" aria-hidden="true"></i>
-                    <h3 class="text-2xl font-bold text-white mb-4" data-lang-key="home26_screening_title">Quy trình tuyển chọn có kiểm soát</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed mb-6" data-lang-key="home26_screening_desc">Ứng viên được đánh giá theo hồ sơ, năng lực giảng dạy, mức độ phù hợp văn hóa và yêu cầu cụ thể của đơn vị tiếp nhận.</p>
-                    <div class="grid grid-cols-2 gap-4 text-left">
-                        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
-                            <span class="text-emerald-400 font-bold text-lg">01</span>
-                            <p class="text-xs text-slate-300 font-medium mt-1" data-lang-key="home26_screening_1">Xác minh hồ sơ và bằng cấp</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
-                            <span class="text-emerald-400 font-bold text-lg">02</span>
-                            <p class="text-xs text-slate-300 font-medium mt-1" data-lang-key="home26_screening_2">Phỏng vấn và dạy thử</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
-                            <span class="text-emerald-400 font-bold text-lg">03</span>
-                            <p class="text-xs text-slate-300 font-medium mt-1" data-lang-key="home26_screening_3">Định hướng văn hóa và chương trình</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-slate-900/60 border border-white/5">
-                            <span class="text-emerald-400 font-bold text-lg">04</span>
-                            <p class="text-xs text-slate-300 font-medium mt-1" data-lang-key="home26_screening_4">Bàn giao và hỗ trợ vận hành</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-7">
+        A practical English-first support hub for foreigners living and working in Vietnam — with guides, official-service links, videos, communities and career resources in one place.
+      </p>
 
-        <!-- 5. R&D & Life Skills Section -->
-        <section class="section-padding">
-            <div class="max-w-6xl mx-auto">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="soft-card p-8" data-aos="fade-up">
-                        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl mb-6">
-                            <i class="fas fa-lightbulb" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4" data-lang-key="ux_link_curriculum">R&amp;D chương trình và giáo trình</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6" data-lang-key="home26_curriculum_desc">Nghiên cứu, biên soạn và chuẩn hóa học liệu, chương trình STEAM cùng công cụ đánh giá theo nhu cầu triển khai thực tế.</p>
-                        <a href="/Pages/rnd-curriculum.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                            <span data-lang-key="home26_curriculum_cta">Tìm hiểu dịch vụ R&amp;D</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                    <div class="soft-card p-8" data-aos="fade-up" data-aos-delay="100">
-                        <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-6">
-                            <i class="fas fa-heart" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-2xl font-bold text-white mb-4" data-lang-key="home26_lifeminds_title">IVS LifeMinds – Kỹ năng sống</h3>
-                        <p class="text-slate-300 text-sm leading-relaxed mb-6" data-lang-key="home26_lifeminds_desc">Hoạt động trải nghiệm giúp người học phát triển tính tự lập, tư duy phản biện và năng lực giao tiếp trong môi trường đa văn hóa.</p>
-                        <a href="/Pages/ivslifeminds.html" class="text-blue-400 font-semibold text-sm hover:underline inline-flex items-center gap-1">
-                            <span data-lang-key="home26_lifeminds_cta">Khám phá IVS LifeMinds</span> <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Verified Case Studies / Stats Section -->
-        <section class="section-padding bg-slate-950/40 border-t border-white/5 text-center">
-            <div class="max-w-6xl mx-auto">
-                <div class="mb-12" data-aos="fade-up">
-                    <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider" data-lang-key="home26_proof_eyebrow">Kinh nghiệm hợp tác</span>
-                    <h2 class="text-3xl font-extrabold text-white mt-2" data-lang-key="home26_proof_title">Đồng hành cùng các tổ chức giáo dục</h2>
-                </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="p-6 rounded-2xl bg-slate-900/40 border border-white/5">
-                        <div class="text-4xl font-extrabold text-blue-400 mb-2">50+</div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold" data-lang-key="home26_stat_partners">Trường học và trung tâm đối tác</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-slate-900/40 border border-white/5">
-                        <div class="text-4xl font-extrabold text-emerald-400 mb-2">200+</div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold" data-lang-key="home26_stat_teachers">Giáo viên quốc tế được quản lý</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-slate-900/40 border border-white/5">
-                        <div class="text-4xl font-extrabold text-purple-400 mb-2">15.000+</div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold" data-lang-key="home26_stat_students">Học sinh tham gia chương trình</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-slate-900/40 border border-white/5">
-                        <div class="text-3xl font-extrabold text-amber-400 mb-2">Compliance</div>
-                        <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Quy trình kiểm soát tuân thủ theo yêu cầu áp dụng</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Partnership Process Section -->
-        <section class="section-padding">
-            <div class="max-w-6xl mx-auto">
-                <div class="text-center mb-16" data-aos="fade-up">
-                    <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider" data-lang-key="home26_process_eyebrow">Quy trình triển khai</span>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2" data-lang-key="home26_process_title">Bốn bước hợp tác rõ ràng</h2>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                    <div class="soft-card p-6 relative" data-aos="fade-up" data-aos-delay="100">
-                        <span class="text-4xl font-black text-blue-500/20 absolute top-4 right-4">01</span>
-                        <h3 class="text-lg font-bold text-white mb-2" data-lang-key="home26_process_1_title">Khảo sát nhu cầu</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed" data-lang-key="home26_process_1_desc">Làm rõ hiện trạng, đối tượng học và mục tiêu đào tạo của đơn vị.</p>
-                    </div>
-                    <div class="soft-card p-6 relative" data-aos="fade-up" data-aos-delay="200">
-                        <span class="text-4xl font-black text-blue-500/20 absolute top-4 right-4">02</span>
-                        <h3 class="text-lg font-bold text-white mb-2" data-lang-key="home26_process_2_title">Xây dựng đề xuất</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed" data-lang-key="home26_process_2_desc">Thiết kế mô hình, lộ trình, chương trình và kế hoạch nhân sự phù hợp.</p>
-                    </div>
-                    <div class="soft-card p-6 relative" data-aos="fade-up" data-aos-delay="300">
-                        <span class="text-4xl font-black text-blue-500/20 absolute top-4 right-4">03</span>
-                        <h3 class="text-lg font-bold text-white mb-2" data-lang-key="home26_process_3_title">Bàn giao và triển khai</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed" data-lang-key="home26_process_3_desc">Thống nhất phạm vi, bàn giao nguồn lực và vận hành theo kế hoạch đã duyệt.</p>
-                    </div>
-                    <div class="soft-card p-6 relative" data-aos="fade-up" data-aos-delay="400">
-                        <span class="text-4xl font-black text-blue-500/20 absolute top-4 right-4">04</span>
-                        <h3 class="text-lg font-bold text-white mb-2" data-lang-key="home26_process_4_title">Theo dõi và báo cáo</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed" data-lang-key="home26_process_4_desc">Đánh giá định kỳ, hỗ trợ chuyên môn và cập nhật tiến độ cho các bên liên quan.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Clickable IVS Tech Banner Section -->
-        <section class="py-12 bg-slate-950/40 border-t border-white/5" data-aos="fade-up">
-            <div class="max-w-6xl mx-auto px-4">
-                <a href="https://ivstech.store" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-3xl border border-white/10 hover:border-cyan-500/40 shadow-2xl transition-all duration-300 hover:scale-[1.01] group" title="Ghé thăm IVS Tech">
-                    <img src="/images/banners/ivstech.png" alt="IVS Tech - Website, software, AI and digital transformation services" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
-                </a>
-            </div>
-        </section>
-
-        <!-- 8. Component: Hệ sinh thái Giáo dục và Công nghệ IVS -->
-        <section class="section-padding bg-gradient-to-b from-slate-950 to-slate-900 border-t border-white/10">
-            <div class="max-w-5xl mx-auto text-center" data-aos="fade-up">
-                <span class="px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-wider inline-block mb-4" data-lang-key="home26_ecosystem_eyebrow">
-                    Hệ sinh thái IVS
-                </span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4" data-lang-key="home26_ecosystem_title">Hệ sinh thái giáo dục và công nghệ IVS</h2>
-                <p class="text-slate-300 max-w-3xl mx-auto text-base leading-relaxed mb-12" data-lang-key="home26_ecosystem_desc">
-                    IVS kết hợp chuyên môn giáo dục và năng lực công nghệ để cung cấp chương trình, nền tảng và hệ thống vận hành phù hợp với trường học, trung tâm và doanh nghiệp.
-                </p>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-                    <!-- Card 1: IVS Academy -->
-                    <div class="soft-card p-8 border-2 border-blue-500/40 relative overflow-hidden flex flex-col justify-between">
-                        <div class="absolute top-0 right-0 px-3 py-1 bg-blue-600 text-white text-xs font-bold rounded-bl-xl" data-lang-key="home26_current_area">Lĩnh vực hiện tại</div>
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <img src="/images/logo/logo.svg" alt="IVS Logo" class="h-8 w-auto" onerror="this.onerror=null; this.src='https://placehold.co/32x32/1f2937/ffffff?text=IVS';" />
-                                <h3 class="text-2xl font-bold text-white">IVS Academy</h3>
-                            </div>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-8" data-lang-key="home26_academy_desc">
-                                Chương trình đào tạo, hợp tác giáo dục, giáo viên, hoạt động trải nghiệm và giải pháp vận hành dành cho trường học, trung tâm và tổ chức giáo dục.
-                            </p>
-                        </div>
-                        <a href="https://ivsacademy.edu.vn/" class="btn-primary w-full text-center text-sm">
-                            <span data-lang-key="home26_academy_cta">Khám phá lĩnh vực giáo dục</span>
-                        </a>
-                    </div>
-
-                    <!-- Card 2: IVS Tech -->
-                    <div class="soft-card p-8 border border-white/10 flex flex-col justify-between hover:border-cyan-500/50">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm">Tech</div>
-                                <h3 class="text-2xl font-bold text-white">IVS Tech</h3>
-                            </div>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-8" data-lang-key="home26_tech_desc">
-                                Website, phần mềm quản lý, LMS, CRM, AI, automation và giải pháp chuyển đổi số dành cho tổ chức giáo dục và doanh nghiệp.
-                            </p>
-                        </div>
-                        <a href="https://ivstech.store/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-center text-sm flex items-center justify-center gap-2 hover:border-cyan-500 hover:text-cyan-300">
-                            <span data-lang-key="home26_tech_cta">Khám phá lĩnh vực công nghệ</span> <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <!-- Card 3: IVS Learn -->
-                    <div class="soft-card p-8 border border-white/10 flex flex-col justify-between hover:border-violet-500/50">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-violet-500/20 text-violet-300 flex items-center justify-center"><i class="fas fa-graduation-cap" aria-hidden="true"></i></div>
-                                <h3 class="text-2xl font-bold text-white">IVS Learn</h3>
-                            </div>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-8" data-lang-key="home26_learning_desc">
-                                Hub công nghệ giáo dục kết nối CenterCare, LearningCare, IVS Learning LMS và Aivy TeacherMatch cho trung tâm, phụ huynh, giáo viên và nhà trường.
-                            </p>
-                        </div>
-                        <a href="https://ivslearning.io.vn/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-center text-sm flex items-center justify-center gap-2 hover:border-violet-400 hover:text-violet-200">
-                            <span data-lang-key="home26_learning_cta">Khám phá nền tảng EdTech</span> <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-
-                    <!-- Card 4: Dong Nai City -->
-                    <div class="soft-card p-8 border border-white/10 flex flex-col justify-between hover:border-emerald-500/50">
-                        <div>
-                            <div class="flex items-center gap-3 mb-4">
-                                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center"><i class="fas fa-city" aria-hidden="true"></i></div>
-                                <h3 class="text-2xl font-bold text-white">Đồng Nai City</h3>
-                            </div>
-                            <p class="text-slate-300 text-sm leading-relaxed mb-8" data-lang-key="home26_dongnaicity_desc">
-                                Nền tảng kết nối nhu cầu mua bán và cho thuê bất động sản tại Đồng Nai, tối ưu trải nghiệm tìm kiếm trên thiết bị di động.
-                            </p>
-                        </div>
-                        <a href="https://dongnaicity.com.vn/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full text-center text-sm flex items-center justify-center gap-2 hover:border-emerald-400 hover:text-emerald-200">
-                            <span data-lang-key="home26_dongnaicity_cta">Khám phá Đồng Nai City</span> <i class="fas fa-external-link-alt text-xs" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. Static Global Teacher Hub Section -->
-        <div id="home-global-teacher-hub-placeholder">
-            <section id="home-global-teacher-hub" class="section-padding relative overflow-hidden border-t border-white/5 bg-slate-950/70" aria-labelledby="home-global-teacher-hub-title">
-              <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-                <div class="absolute -top-24 right-0 h-72 w-72 rounded-full bg-blue-600/10 blur-3xl"></div>
-                <div class="absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl"></div>
-              </div>
-
-              <div class="max-w-6xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-14 items-center">
-                <div data-aos="fade-right">
-                  <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-400/25 bg-blue-500/10 text-blue-300 text-xs font-bold uppercase tracking-[0.14em] mb-5">
-                    <i class="fas fa-earth-asia" aria-hidden="true"></i>
-                    For Foreign Teachers &amp; Expats
-                  </span>
-
-                  <h2 id="home-global-teacher-hub-title" class="text-3xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight mb-5">
-                    IVS Global Teacher Hub
-                  </h2>
-
-                  <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mb-7">
-                    A practical English-first support hub for foreigners living and working in Vietnam — with guides, official-service links, videos, communities and career resources in one place.
-                  </p>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8" aria-label="Global Teacher Hub topics">
-                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
-                      <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-300 flex items-center justify-center shrink-0"><i class="fas fa-passport" aria-hidden="true"></i></span>
-                      <span>Visa, residence &amp; work permit</span>
-                    </div>
-                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
-                      <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0"><i class="fas fa-house" aria-hidden="true"></i></span>
-                      <span>Living, healthcare &amp; safety</span>
-                    </div>
-                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
-                      <span class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center shrink-0"><i class="fas fa-landmark" aria-hidden="true"></i></span>
-                      <span>Official services &amp; admin tools</span>
-                    </div>
-                    <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
-                      <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0"><i class="fas fa-circle-play" aria-hidden="true"></i></span>
-                      <span>Practical tips, videos &amp; community</span>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-col sm:flex-row gap-3">
-                    <a href="/ivs-global-teacher-hub" class="btn-primary w-full sm:w-auto" aria-label="Open IVS Global Teacher Hub">
-                      <i class="fas fa-compass" aria-hidden="true"></i>
-                      Explore the Global Teacher Hub
-                    </a>
-                    <a href="https://ivslearning.top/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto" aria-label="Open Aivy TeacherMatch in a new tab">
-                      <i class="fas fa-briefcase" aria-hidden="true"></i>
-                      Find Teaching Jobs
-                    </a>
-                  </div>
-                </div>
-
-                <a href="/ivs-global-teacher-hub" class="group block" data-aos="fade-left" aria-label="Explore IVS Global Teacher Hub">
-                  <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-blue-950/30 transition duration-300 group-hover:-translate-y-1 group-hover:border-blue-400/35">
-                    <img
-                      src="/images/social/ivs-global-teacher-hub-og.png"
-                      alt="IVS Global Teacher Hub — guides, work and life in Vietnam"
-                      class="w-full aspect-[1200/630] object-cover"
-                      loading="lazy"
-                      decoding="async"
-                      fetchpriority="low"
-                      sizes="(min-width: 1024px) 46vw, 100vw"
-                      width="1200"
-                      height="630"
-                    />
-                    <div class="flex items-center justify-between gap-4 border-t border-white/10 bg-slate-900/95 px-5 py-4">
-                      <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">IVS Academy</p>
-                        <p class="mt-1 text-sm font-bold text-white">Guides · Work · Life in Vietnam</p>
-                      </div>
-                      <span class="w-10 h-10 rounded-full border border-white/10 bg-white/5 text-white flex items-center justify-center transition group-hover:bg-blue-600 group-hover:border-blue-500">
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              </div>
-            </section>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8" aria-label="Global Teacher Hub topics">
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-300 flex items-center justify-center shrink-0"><i class="fas fa-passport" aria-hidden="true"></i></span>
+          <span>Visa, residence &amp; work permit</span>
         </div>
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-300 flex items-center justify-center shrink-0"><i class="fas fa-house" aria-hidden="true"></i></span>
+          <span>Living, healthcare &amp; safety</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-violet-500/15 text-violet-300 flex items-center justify-center shrink-0"><i class="fas fa-landmark" aria-hidden="true"></i></span>
+          <span>Official services &amp; admin tools</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 text-sm text-slate-200">
+          <span class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0"><i class="fas fa-circle-play" aria-hidden="true"></i></span>
+          <span>Practical tips, videos &amp; community</span>
+        </div>
+      </div>
 
-        <!-- 10. Educational Consultation Form Section -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="/ivs-global-teacher-hub" class="btn-primary w-full sm:w-auto" aria-label="Open IVS Global Teacher Hub">
+          <i class="fas fa-compass" aria-hidden="true"></i>
+          Explore the Global Teacher Hub
+        </a>
+        <a href="https://ivslearning.top/" target="_blank" rel="noopener noreferrer" class="btn-secondary w-full sm:w-auto" aria-label="Open Aivy TeacherMatch in a new tab">
+          <i class="fas fa-briefcase" aria-hidden="true"></i>
+          Find Teaching Jobs
+        </a>
+      </div>
+    </div>
+
+    <a href="/ivs-global-teacher-hub" class="group block" data-aos="fade-left" aria-label="Explore IVS Global Teacher Hub">
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-blue-950/30 transition duration-300 group-hover:-translate-y-1 group-hover:border-blue-400/35">
+        <img
+          src="/images/social/ivs-global-teacher-hub-og.png"
+          alt="IVS Global Teacher Hub — guides, work and life in Vietnam"
+          class="w-full aspect-[1200/630] object-cover"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          width="1200"
+          height="630"
+        />
+        <div class="flex items-center justify-between gap-4 border-t border-white/10 bg-slate-900/95 px-5 py-4">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-blue-300">IVS Academy</p>
+            <p class="mt-1 text-sm font-bold text-white">Guides · Work · Life in Vietnam</p>
+          </div>
+          <span class="w-10 h-10 rounded-full border border-white/10 bg-white/5 text-white flex items-center justify-center transition group-hover:bg-blue-600 group-hover:border-blue-500">
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </span>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+        </div>
         <section id="contact" class="section-padding relative bg-slate-950 border-t border-white/10">
             <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
                 <span class="text-blue-400 font-semibold text-sm uppercase tracking-wider" data-lang-key="home26_contact_eyebrow">Tư vấn chuyên sâu</span>
@@ -649,7 +381,8 @@
                 <p class="text-slate-400 max-w-2xl mx-auto mb-10" data-lang-key="home26_contact_desc">Chia sẻ nhu cầu của đơn vị để IVS Academy đề xuất mô hình hợp tác và chương trình phù hợp.</p>
 
                 <div class="soft-card p-8 sm:p-10 text-left max-w-2xl mx-auto">
-                    <form id="education-consultation-form" action="https://formspree.io/f/xzdlwwvq" method="POST" class="space-y-6" novalidate>
+                    <a class="academy-email" href="mailto:contact@ivsacademy.edu.vn">contact@ivsacademy.edu.vn</a>
+                    <form id="education-consultation-form" action="https://formspree.io/f/xzdlwwvq" method="POST" class="space-y-6">
                         <input type="hidden" name="source_site" value="ivsacademy.edu.vn" />
                         <input type="hidden" name="form_type" value="education_consultation" />
                         <input type="text" name="botField" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
@@ -680,8 +413,8 @@
                             <select id="form-service" name="service_interest" required class="w-full rounded-xl bg-slate-900 border border-slate-700 px-4 py-3 text-white focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 text-sm">
                                 <option value="" disabled selected data-lang-key="home26_form_service_placeholder">-- Chọn nhóm dịch vụ quan tâm --</option>
                                 <option value="Chương trình Liên kết Mầm non" data-lang-key="ux_link_preschool">Chương trình Liên kết Mầm non</option>
-                                <option value="Chương trình Liên kết Tiểu học & THCS/THPT" data-lang-key="ux_link_secondary">Chương trình Liên kết Tiểu học & THCS/THPT</option>
-                                <option value="Cung ứng Giáo viên Nước ngoài (TeacherMatch)" data-lang-key="ux_link_foreign_teachers">Cung ứng Giáo viên Nước ngoài (TeacherMatch)</option>
+                                <option value="Chương trình Liên kết Tiểu học & THCS/THPT" data-lang-key="ux_academy_combined">Chương trình Liên kết Tiểu học & THCS/THPT</option>
+                                <option value="Cung ứng Giáo viên Nước ngoài (TeacherMatch)" data-lang-key="ux_academy_recruit">Cung ứng Giáo viên Nước ngoài (TeacherMatch)</option>
                                 <option value="R&D Giáo trình & Ngân hàng đề" data-lang-key="ux_link_curriculum">R&amp;D Giáo trình &amp; Ngân hàng đề</option>
                                 <option value="Tư vấn Thành lập & Vận hành Trung tâm" data-lang-key="ux_link_center_setup">Tư vấn Thành lập &amp; Vận hành Trung tâm</option>
                                 <option value="Chương trình Kỹ năng sống IVS LifeMinds" data-lang-key="ux_link_lifeminds">Chương trình Kỹ năng sống IVS LifeMinds</option>
@@ -701,6 +434,16 @@
                 </div>
             </div>
         </section>
+        <details id="home-management-apps-placeholder" class="academy-wrap academy-extras">
+            <summary><span data-lang-key="ux_academy_ecosystem">Hệ sinh thái IVS</span></summary>
+            <a href="/learning-materials.html">IVS Ecosystem Pitch Deck</a>
+            <a href="https://ivstech.store/">IVS Tech</a>
+            <a href="https://bled.ivstech.store/">BLedger</a>
+            <a href="https://booking-ops.web.app/">Booking Ops</a>
+            <a href="https://wms-byivs.web.app/dashboard">WMS</a>
+            <a href="https://games.ivstech.store/">IVS Board Games</a>
+            <a href="https://dongnaicity.com.vn/">Đồng Nai City</a>
+        </details>
     </main>
 
     <!-- Footer Component Placeholder -->
