@@ -156,10 +156,10 @@ The 30 sitemap entries are marked in the second column. The other HTML files inc
 | Thiết kế website | /Pages/webdesign.html |
 | IVS Media | /Pages/ivsmedia.html |
 | Thiết bị công nghệ | /Pages/tech_devices.html |
-| Tư vấn IVS Learn | /#contact |
+| Tư vấn IVS Learn | /#edtech-consultation |
 | CenterCareQuản lý lớp học và học phí | https://centercareivs.web.app/login |
 | LearningCareGia đình theo dõi lịch học và tiến độ | https://learningcare.web.app/ |
-| IVS LMSTư vấn dạy và học trực tuyến | /#contact |
+| IVS LMS · Tư vấn dạy và học trực tuyến | /#edtech-consultation |
 | Aivy TeacherMatchKết nối trường học và giáo viên quốc tế | https://aivy-teachermatch.web.app/ |
 | Tài liệu học tập | /Pages/tailieu.html |
 | Thư viện hình ảnh | /gallery.html |

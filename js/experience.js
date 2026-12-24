@@ -249,7 +249,18 @@
     }
   }
 
+  function selectEdTechInterest() {
+    var service = document.getElementById('form-service');
+    if (location.hash === '#edtech-consultation' && service && !service.value) {
+      service.value = 'EdTech';
+    }
+  }
+
   function init() {
+    if (document.getElementById('education-consultation-form')) {
+      selectEdTechInterest();
+      window.addEventListener('hashchange', selectEdTechInterest);
+    }
     html.dataset.ivsExperience = '2026';
     html.dataset.ivsFamily = pageFamily();
     refreshLanguageUi(currentLanguage());

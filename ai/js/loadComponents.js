@@ -29,7 +29,7 @@ function ensureExperienceFoundation() {
 
     if (!document.querySelector('script[data-ivs-experience]') && !window.__IVS_EXPERIENCE_INITIALIZED__) {
         const script = document.createElement('script');
-        script.src = '/js/experience.js?v=20261225.2';
+        script.src = '/js/experience.js?v=20261225.3';
         script.defer = true;
         script.dataset.ivsExperience = '2026';
         document.head.appendChild(script);

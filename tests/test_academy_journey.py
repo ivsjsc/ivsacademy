@@ -31,3 +31,23 @@ def test_language_centre_cards_and_destinations():
         expect(page.locator("main")).to_have_attribute("lang", "en")
         expect(page.locator('main [data-ivs-product="teacher"]').first).to_have_attribute("href", urls["teacher"])
         browser.close()
+
+def test_edtech_consultation_preserves_existing_choice():
+    root = Path(__file__).resolve().parents[1]
+    urls = json.loads((root / "scripts/academy-products.json").read_text(encoding="utf-8"))
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route("**/*", lambda route: route.continue_() if route.request.method == "GET" else route.abort())
+        page.goto("http://localhost:8000" + urls["learn"], wait_until="domcontentloaded")
+        service = page.locator("#form-service")
+        expect(service).to_have_value("EdTech")
+        expect(page.locator("#edtech-consultation")).to_be_in_viewport()
+        page.goto("http://localhost:8000/#contact")
+        service.select_option(index=1)
+        choice = service.input_value()
+        page.locator('.academy-products [data-ivs-product="lms"]').press("Enter")
+        expect(page).to_have_url("http://localhost:8000" + urls["lms"])
+        expect(service).to_have_value(choice)
+        expect(page.locator("#education-consultation-form:invalid")).to_have_count(1)
+        browser.close()
