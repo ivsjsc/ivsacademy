@@ -32,3 +32,5 @@ Run npm run check:ux, npm run check:i18n, npm run build and npm --prefix webapp 
 - The translation checker exits successfully with 403 missing Vietnamese keys (410 on main) and 7 empty values. The static per-template scan flags missing or placeholder keys in 36 files across three locales. Home and shared header/footer pass. Legacy copy, mixed IVS JSC / IVS Academy / Celestech identities and dated news require editorial review.
 - 53 shared-loader files outside the sitemap lack canonical tags. Classify aliases, tools and drafts before indexing. Unresolved local hrefs remain in the LEGNAXE part 2 links, memory-match and two served_index snapshots. External placeholder assets remain in some legacy pages. No service, page or sitemap entry was removed.
 - No production deployment or merge. Review on real mobile devices and with a screen reader before sign-off.
+
+The translation workflow on main referred to an absent scripts/translation/check_translations_status.js. It now runs the repository i18n report and enforces shared translation and asset validation with check:ux.
