@@ -1,4 +1,6 @@
 /* Shared Academy partnership pages; aligned with the Consulting palette. */
+/* The shared header is fixed; reserve its actual responsive height. */
+.partnership-page #header-placeholder { min-height: var(--ivs-header-height, 4.5rem); }
 .partnership-main {
   --partner-ink: #102745;
   --partner-text: #37516d;

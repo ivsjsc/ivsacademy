@@ -156,6 +156,10 @@ def test_partnership_pages_responsive_multilingual_and_contact_context():
             expect(fallback.locator("#partnership-areas .partnership-card")).to_have_count(count)
             page.goto(url, wait_until="domcontentloaded")
             expect(page.locator("main h1")).to_be_visible()
+            expect(page.locator("#ivs-main-header")).to_be_visible()
+            assert page.locator(".partnership-breadcrumb").evaluate(
+                "el => el.getBoundingClientRect().top >= document.querySelector('#ivs-main-header').getBoundingClientRect().bottom"
+            )
             expect(page.locator("#partnership-areas .partnership-card")).to_have_count(count)
             expect(page.locator(".partnership-related-grid a")).to_have_count(3)
             page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
