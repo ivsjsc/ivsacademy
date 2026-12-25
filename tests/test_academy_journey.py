@@ -93,3 +93,36 @@ def test_centercare_links_route_to_consultation():
         expect(page.locator("#form-service")).to_have_value("EdTech")
         expect(page.locator('#edtech-consultation')).to_be_in_viewport()
         browser.close()
+
+
+def test_consulting_cards_with_and_without_translations():
+    root = Path(__file__).resolve().parents[1]
+    locales = {lang: json.loads((root / "lang" / f"{lang}.json").read_text(encoding="utf-8"))
+               for lang in ("vi", "en", "zh")}
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        noscript = browser.new_context(java_script_enabled=False)
+        fallback = noscript.new_page()
+        fallback.goto("http://localhost:8000/consulting.html")
+        expect(fallback.locator("main h1")).to_have_text(locales["vi"]["tuvan_hero_title"])
+        expect(fallback.locator("[data-consulting-card]")).to_have_count(18)
+        for title in fallback.locator("[data-consulting-card] h3").all_text_contents():
+            assert title.strip()
+        noscript.close()
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto("http://localhost:8000/consulting.html", wait_until="domcontentloaded")
+        expect(page.locator("[data-consulting-card]")).to_have_count(18)
+        page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
+        for lang in ("vi", "en", "zh"):
+            page.evaluate("lang => window.changeLanguage(lang)", lang)
+            for node in page.locator("main [data-lang-key]").all():
+                key = node.get_attribute("data-lang-key")
+                assert locales[lang][key].strip()
+                expect(node).to_have_text(locales[lang][key])
+            expect(page.locator("head title")).to_have_text(locales[lang]["tuvan_page_title"])
+        for width in (390, 768, 1024, 1440):
+            page.set_viewport_size({"width": width, "height": 900})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+        expect(page.locator('[data-consulting-card="languages"]')).to_have_attribute("href", "/contact.html")
+        expect(page.locator(".consulting-contact a")).to_have_attribute("href", "/contact.html")
+        browser.close()

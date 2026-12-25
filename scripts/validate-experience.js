@@ -12,7 +12,7 @@ const locales = Object.fromEntries(['vi', 'en', 'zh'].map(language => [
 const errors = [];
 const warnings = [];
 const uiFiles = [
-  'index.html', 'components/header.html', 'components/footer.html', 'contact.html',
+  'index.html', 'components/header.html', 'components/footer.html', 'contact.html', 'consulting.html',
   ...['lkmamnon', 'lktieuhoc', 'lkthcsthpt', 'lkttnn', 'teachertrain',
     'teacher-lists-available', 'foreign-teacher-services', 'international-partnership',
     'bang-gia-tham-khao-gvnn-ivs'].map(page => 'Pages/' + page + '.html')
