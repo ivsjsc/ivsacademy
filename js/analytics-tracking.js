@@ -65,7 +65,7 @@ class AnalyticsManager {
             const href = link.getAttribute('href') || '';
             const linkText = link.innerText.trim();
 
-            const ecosystemDomains = ['ivstech.store', 'ivslearning.io.vn', 'dongnaicity.com.vn'];
+            const ecosystemDomains = ['ivstech.store', 'ivslearning.io.vn', 'dongnaicity.com.vn', 'centercareivs.web.app', 'learningcare.web.app', 'aivy-teachermatch.web.app'];
             const targetSite = ecosystemDomains.find((domain) => href.includes(domain));
 
             if (targetSite) {

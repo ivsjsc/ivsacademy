@@ -1,0 +1,224 @@
+/* Shared service directories: scoped to avoid affecting legacy service pages. */
+.consulting-page #header-placeholder { min-height: var(--ivs-header-height, 4.5rem); }
+.consulting-main {
+    background: #f1f6fa;
+    color: #102745;
+    font-family: "Be Vietnam Pro", Inter, system-ui, sans-serif;
+    line-height: 1.65;
+}
+.consulting-main .consulting-wrap {
+    width: min(90%, 76rem);
+    margin-inline: auto;
+}
+.consulting-main .consulting-hero {
+    padding-block: clamp(3.2rem, 7vw, 5.5rem);
+    border-bottom: 1px solid #dbe5ee;
+    background: #e9f1f9;
+    color: #102745;
+}
+.consulting-main .consulting-eyebrow {
+    margin: 0 0 .8rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    font-size: .8rem;
+    color: #095aad;
+}
+.consulting-main .consulting-eyebrow::before {
+    display: inline-block;
+    vertical-align: middle;
+    width: 2rem;
+    height: .2rem;
+    margin-inline-end: .6rem;
+    background: #f97316;
+    content: "";
+}
+.consulting-main .consulting-hero h1 {
+    max-width: 19ch;
+    margin: 0 0 1rem;
+    color: #102745;
+    font-size: clamp(2rem, 4.5vw, 3.45rem);
+    line-height: 1.16;
+    font-weight: 800;
+    overflow-wrap: break-word;
+}
+.consulting-main .consulting-lead {
+    max-width: 74ch;
+    margin: 0;
+    color: #37516d;
+    font-size: clamp(1rem, 1.4vw, 1.14rem);
+}
+.consulting-main .consulting-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .9rem 1.4rem;
+    margin-top: 1.8rem;
+}
+.consulting-main .consulting-button,
+.consulting-main .consulting-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    justify-content: center;
+    min-height: 44px;
+    padding: .8rem 1.15rem;
+    border-radius: .65rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+}
+.consulting-main .consulting-button {
+    color: #fff;
+    background: #154eb7;
+}
+.consulting-main .consulting-button:hover { background: #103a89; color: #fff; }
+.consulting-main .consulting-secondary { color: #154eb7; }
+.consulting-main .consulting-secondary:hover { text-decoration: underline; }
+.consulting-main .consulting-nav {
+    border-bottom: 1px solid #dbe5ee;
+    background: #fff;
+    scroll-margin-top: 5.5rem;
+}
+.consulting-main .consulting-nav .consulting-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-block: .5rem;
+    gap: .15rem .9rem;
+}
+.consulting-main .consulting-nav a {
+    color: #174982;
+    font-size: .9rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .45rem .5rem;
+}
+.consulting-main .consulting-nav a:hover { text-decoration: underline; }
+.consulting-main .consulting-section {
+    padding-block: clamp(2.1rem, 4.2vw, 3.8rem);
+    scroll-margin-top: 5.5rem;
+}
+.consulting-main .consulting-section + .consulting-section {
+    border-top: 1px solid #dbe5ee;
+}
+.consulting-main .consulting-section h2,
+.consulting-main .consulting-contact h2 {
+    font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+    font-weight: 800;
+    color: inherit;
+    margin: 0 0 1.3rem;
+    line-height: 1.25;
+}
+.consulting-main .consulting-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+.consulting-main .consulting-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    min-height: 12rem;
+    border: 1px solid #d1e0ec;
+    border-radius: .85rem;
+    padding: clamp(1.15rem, 2vw, 1.55rem);
+    background: #fff;
+    color: #102745;
+    text-decoration: none;
+}
+.consulting-main .consulting-card:hover,
+.consulting-main .consulting-card:focus-visible {
+    border-color: #095aad;
+    box-shadow: 0 6px 18px rgba(16,39,69,.09);
+}
+.consulting-main .consulting-icon {
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: .6rem;
+    background: #e8f2fc;
+    color: #095aad;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+.consulting-main .consulting-card h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.45;
+    color: #102745;
+    overflow-wrap: anywhere;
+}
+.consulting-main .consulting-card p {
+    margin: 0;
+    color: #37516d;
+    font-size: .95rem;
+    line-height: 1.65;
+}
+.consulting-main .consulting-card-action {
+    margin-top: auto;
+    padding-top: .3rem;
+    display: inline-flex;
+    gap: .4rem;
+    align-items: center;
+    font-size: .875rem;
+    color: #154eb7;
+    font-weight: 700;
+}
+.consulting-main .consulting-card:hover .consulting-card-action { text-decoration: underline; }
+.consulting-main .consulting-contact {
+    padding-block: clamp(2.4rem, 5vw, 4rem);
+    background: #102745;
+    color: #f8fafc;
+}
+.consulting-main .consulting-contact h2 { margin-bottom: .65rem; color: #f8fafc; }
+.consulting-main .consulting-contact p { margin: 0 0 1.4rem; color: #d9e8f4; max-width: 70ch; }
+.consulting-main .consulting-contact .consulting-button {
+    background: #e5f4ff;
+    color: #102745;
+}
+.consulting-main .consulting-contact .consulting-button:hover { background: #fff; color: #102745; }
+.consulting-main a:focus-visible { outline: 3px solid #0675a8; outline-offset: 3px; }
+@media (min-width: 42rem) {
+    .consulting-main .consulting-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 65rem) {
+    .consulting-main .consulting-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 25rem) {
+    .consulting-main .consulting-actions { align-items: stretch; flex-direction: column; }
+    .consulting-main .consulting-nav .consulting-wrap { align-items: flex-start; flex-direction: column; gap: 0; }
+}
+
+/* Quote comparison and teacher directory share the service page reading surface. */
+.consulting-main .quote-price { color: #154eb7; font-size: 1.65rem; font-weight: 800; }
+.consulting-main .quote-features { margin: 0; padding-inline-start: 1.25rem; color: #37516d; font-size: .95rem; }
+.consulting-main .quote-features li { margin-block: .3rem; list-style: disc; }
+.consulting-main .consulting-card .consulting-button { margin-top: auto; align-self: stretch; }
+.teacher-directory .teacher-search input { background: white; color: #102745; border: 1px solid #b8cadd; }
+.teacher-directory .teacher-search input::placeholder { color: #50667c; }
+.teacher-directory .teacher-search i { color: #37516d; }
+.teacher-directory #teacher-list-container { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.teacher-directory .teacher-card { color: #102745; background: white; border: 1px solid #d1e0ec; display: flex; flex-direction: column; }
+.teacher-directory .teacher-card img { width: 100%; height: 15rem; object-fit: cover; }
+.teacher-directory .teacher-card > div { display: flex; flex-direction: column; flex: 1; }
+.teacher-directory .teacher-card h2 { font-size: 1.2rem; margin: 0; color: #102745; }
+.teacher-directory .teacher-card dl { color: #37516d; flex: 1; }
+.teacher-directory .teacher-card dt { color: #095aad; }
+.teacher-directory .teacher-card .teacher-details { align-self: flex-start; background: #154eb7; color: white; }
+.teacher-directory #teacher-load-error { padding: 1rem; background: #fff; border-radius: .7rem; border: 1px solid #d1e0ec; }
+.teacher-directory-page #teacher-modal { z-index: 1100; }
+.teacher-directory-page #modal-content { background: white; color: #102745; }
+.teacher-directory-page #modal-content h2 { color: #102745; }
+.teacher-directory-page #modal-content dl, .teacher-directory-page #modal-content button { color: #37516d; }
+.teacher-directory-page #modal-content dt { color: #095aad; }
+/* Card text and buttons have explicit accessible focus/contrast. */
+.consulting-main .consulting-card[data-directory-card]:not([href]):hover { border-color: #d1e0ec; box-shadow: none; }
+.consulting-main .gallery-grid figure { margin: 0; padding: 0; overflow: hidden; }
+.consulting-main .gallery-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.consulting-main .gallery-grid figcaption { padding: .85rem 1rem; font-weight: 700; }

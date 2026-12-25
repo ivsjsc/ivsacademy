@@ -22,14 +22,14 @@ function ensureExperienceFoundation() {
     if (!document.querySelector('link[data-ivs-experience]')) {
         const stylesheet = document.createElement('link');
         stylesheet.rel = 'stylesheet';
-        stylesheet.href = '/css/experience.css?v=20260821.6';
+        stylesheet.href = '/css/experience.css?v=20261225.1';
         stylesheet.dataset.ivsExperience = '2026';
         document.head.appendChild(stylesheet);
     }
 
     if (!document.querySelector('script[data-ivs-experience]') && !window.__IVS_EXPERIENCE_INITIALIZED__) {
         const script = document.createElement('script');
-        script.src = '/js/experience.js?v=20260821.6';
+        script.src = '/js/experience.js?v=20261225.3';
         script.defer = true;
         script.dataset.ivsExperience = '2026';
         document.head.appendChild(script);
@@ -220,13 +220,13 @@ async function loadHomeGlobalTeacherHubSection() {
         main.appendChild(placeholder);
     }
 
-    await loadAndInject('/components/home-global-teacher-hub.html?v=20260821.1', 'home-global-teacher-hub-placeholder');
+    await loadAndInject('/components/home-global-teacher-hub.html?v=20261225.2', 'home-global-teacher-hub-placeholder');
 
     // Existing homepage CTA is recruitment-oriented, so route it to Aivy TeacherMatch rather than the guide hub.
     const teacherCtaLabel = document.querySelector('[data-lang-key="home26_teacher_cta"]');
     const teacherCta = teacherCtaLabel?.closest('a');
     if (teacherCta) {
-        teacherCta.href = 'https://ivslearning.top/';
+        teacherCta.href = 'https://aivy-teachermatch.web.app/';
         teacherCta.target = '_blank';
         teacherCta.rel = 'noopener noreferrer';
     }
@@ -249,7 +249,7 @@ async function loadHomeManagementAppsSection() {
         main.prepend(placeholder);
     }
 
-    await loadAndInject('/components/home-management-apps.html?v=20260917.1', 'home-management-apps-placeholder');
+    await loadAndInject('/components/home-management-apps.html?v=20261225.3', 'home-management-apps-placeholder');
 }
 
 /**
@@ -283,14 +283,14 @@ async function loadCommonComponents() {
     }
     // Sử dụng đường dẫn Root-Relative Path
     const components = [
-        { id: 'header-placeholder', url: '/components/header.html?v=20260821.7', controller: window.IVSHeaderController },
+        { id: 'header-placeholder', url: '/components/header.html?v=20261225.2', controller: window.IVSHeaderController },
         // Giả định IVSFabController từ fabController.js đã định nghĩa
         { id: 'fab-container-placeholder', url: '/ai/components/fab-container.html?v=20260821.6', controller: window.IVSFabController },
         // Cookie consent component - site-wide privacy / cookie banner
         { id: 'cookie-consent-placeholder', url: '/components/cookie-consent.html', controller: window.IVSCookieConsentController }
     ];
 
-    const footerComponent = { id: 'footer-placeholder', url: '/components/footer.html?v=20260821.6', controller: window.IVSFooterController };
+    const footerComponent = { id: 'footer-placeholder', url: '/components/footer.html?v=20261225.3', controller: window.IVSFooterController };
 
     // Tải Header và FAB trước
     for (const comp of components) {

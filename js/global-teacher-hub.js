@@ -408,7 +408,7 @@
         'Use platform communication rather than sending sensitive files to unknown contacts.',
         'Schools and education centers can use the employer workflow to find and evaluate candidates.'
       ],
-      externalLink: 'https://ivslearning.top/',
+      externalLink: 'https://aivy-teachermatch.web.app/',
       actionLabel: 'Open Aivy TeacherMatch'
     },
     {

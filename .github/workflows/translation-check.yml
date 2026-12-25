@@ -6,7 +6,8 @@ on:
   pull_request:
     paths:
       - 'lang/**'
-      - 'scripts/translation/**'
+      - 'check-translations.js'
+      - 'scripts/validate-experience.js'
   push:
     branches:
       - 'translations/**'
@@ -23,4 +24,6 @@ jobs:
       - name: Install dependencies (none)
         run: echo "No dependencies to install"
       - name: Run translation status check
-        run: node ./scripts/translation/check_translations_status.js
+        run: npm run check:i18n
+      - name: Validate shared UI translations and assets
+        run: npm run check:ux

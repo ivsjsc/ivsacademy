@@ -4,6 +4,8 @@
 
   var teachers = [];
   var elements = {};
+  var lastFocus = null;
+  var loaded = false;
 
   function language() {
     var value = document.documentElement.lang || 'vi';
@@ -35,7 +37,7 @@
       if (url.origin === window.location.origin && url.pathname.startsWith('/Blogs/')) {
         return '/Pages/blogs/' + url.pathname.slice('/Blogs/'.length);
       }
-      return url.href;
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
     } catch (_) {
       return '';
     }
@@ -65,17 +67,23 @@
     return article;
   }
 
+  function localizedProfile(teacher) {
+    const fields = teacher.locales?.[language()];
+    return fields ? { ...teacher, ...fields } : teacher;
+  }
+
   function render(list) {
     elements.container.replaceChildren();
-    list.forEach(function (teacher) { elements.container.appendChild(card(teacher)); });
+    list.forEach(function (teacher) { elements.container.appendChild(card(localizedProfile(teacher))); });
     elements.noResults.classList.toggle('hidden', list.length !== 0);
   }
 
   function filter() {
+    if (!loaded) return;
     var query = normalized(elements.search.value);
     elements.clear.classList.toggle('hidden', !query);
     var matches = teachers.filter(function (teacher) {
-      return !query || normalized([teacher.name, teacher.nationality, teacher.specialization, teacher.location, teacher.qualification].join(' ')).includes(query);
+      return !query || normalized([...Object.values(teacher.locales?.[language()] || {}), teacher.name, teacher.nationality, teacher.specialization, teacher.location, teacher.qualification].join(' ')).includes(query);
     });
     render(matches);
   }
@@ -83,10 +91,11 @@
   function openDetails(teacher) {
     var t = copy();
     var link = profileUrl(teacher.profile_link);
+    lastFocus = document.activeElement;
     elements.modalContent.innerHTML = [
       '<button type="button" class="teacher-modal-close absolute right-4 top-3 min-h-11 min-w-11 text-3xl text-neutral-300" aria-label="' + t.close + '">&times;</button>',
       '<img class="mx-auto h-36 w-36 rounded-full bg-slate-900 object-cover" src="' + safeText(teacher.image) + '" alt="">',
-      '<h2 class="mt-5 text-center text-2xl font-bold text-white">' + safeText(teacher.name) + '</h2>',
+      '<h2 id="teacher-modal-title" class="mt-5 text-center text-2xl font-bold text-white">' + safeText(teacher.name) + '</h2>',
       '<dl class="mt-6 space-y-3 text-sm text-neutral-200">',
       '<div><dt class="font-semibold text-blue-300">' + t.qualification + '</dt><dd>' + safeText(teacher.qualification) + '</dd></div>',
       '<div><dt class="font-semibold text-blue-300">' + t.specialty + '</dt><dd>' + safeText(teacher.specialization) + '</dd></div>',
@@ -97,11 +106,15 @@
     elements.modal.classList.remove('hidden');
     elements.modal.classList.add('flex');
     elements.modalContent.querySelector('.teacher-modal-close').addEventListener('click', closeDetails);
+    elements.modalContent.querySelector('.teacher-modal-close').focus();
   }
 
   function closeDetails() {
+    if (elements.modal.classList.contains('hidden')) return;
     elements.modal.classList.add('hidden');
     elements.modal.classList.remove('flex');
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    lastFocus = null;
   }
 
   async function init() {
@@ -109,6 +122,7 @@
       container: document.getElementById('teacher-list-container'),
       loading: document.getElementById('loading-state'),
       noResults: document.getElementById('no-results-state'),
+      loadError: document.getElementById('teacher-load-error'),
       search: document.getElementById('teacher-search-input'),
       clear: document.getElementById('clear-search-btn'),
       modal: document.getElementById('teacher-modal'),
@@ -120,16 +134,25 @@
     elements.search.addEventListener('input', filter);
     elements.clear.addEventListener('click', function () { elements.search.value = ''; filter(); elements.search.focus(); });
     elements.modal.addEventListener('click', function (event) { if (event.target === elements.modal) closeDetails(); });
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeDetails(); });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeDetails();
+      if (event.key === 'Tab' && !elements.modal.classList.contains('hidden')) {
+        var items = Array.from(elements.modalContent.querySelectorAll('a[href], button:not([disabled])'));
+        if (!items.length) return;
+        var first = items[0], last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      } });
     window.addEventListener('languageChanged', filter);
 
     try {
-      var response = await fetch('/curriculum/data/teachers.json?v=20260821.6');
+      var response = await fetch('/curriculum/data/teachers.json?v=20261225.2');
       if (!response.ok) throw new Error('Teacher data request failed');
       teachers = await response.json();
-      render(teachers);
+      loaded = true;
+      filter();
     } catch (error) {
-      elements.noResults.classList.remove('hidden');
+      elements.noResults.classList.add('hidden');
+      if (elements.loadError) elements.loadError.classList.remove('hidden');
       console.warn('[IVS Teachers]', error.message);
     } finally {
       elements.loading.classList.add('hidden');

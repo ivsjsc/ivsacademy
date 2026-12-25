@@ -11,10 +11,25 @@ const locales = Object.fromEntries(['vi', 'en', 'zh'].map(language => [
 
 const errors = [];
 const warnings = [];
-const uiFiles = ['index.html', 'components/header.html', 'components/footer.html'];
-const keyPattern = /data-lang-key\s*=\s*["']([^"']+)["']/g;
-const placeholderPattern = /^(?:translated\s+|translate\s+|title$|description$|text$|subtitle$|label$|button$|content$)/i;
+const uiFiles = [
+  'index.html', 'components/header.html', 'components/footer.html', 'contact.html', 'consulting.html', 'solutions.html', 'education.html',
+  ...['lkmamnon', 'lktieuhoc', 'lkthcsthpt', 'lkttnn', 'teachertrain',
+    'teacher-lists-available', 'foreign-teacher-services', 'international-partnership',
+    'bang-gia-tham-khao-gvnn-ivs', 'ivscelestech', 'ivslanguages', 'steambyivs', 'upskill',
+    'legal_consulting', 'psb_introduction', 'litigation_consulting', 'ivscelestech-tcnoithat'].map(page => 'Pages/' + page + '.html')
+];
+const products = require('./academy-products.json');
+for (const relative of ['ai/js/loadComponents.js', 'js/global-teacher-hub.js']) {
+  const source = fs.readFileSync(path.join(root, relative), 'utf8');
+  if (!source.includes(products.teacher)) errors.push('Check TeacherMatch destination in ' + relative);
+}
+const keyPattern = /data-(?:lang|aria)-key\s*=\s*["']([^"']+)["']/g;
+const placeholderPattern = /^(?:translated[:\s]+|translate\s+|title$|description$|text$|subtitle$|label$|button$|content$)/i;
 const uiKeys = new Set();
+for (const file of ['js/contact-page.js', 'Pages/international-partnership.html']) {
+  const source = fs.readFileSync(path.join(root, file), 'utf8');
+  for (const key of source.match(/enquiry_[a-z]+/g) || []) uiKeys.add(key);
+}
 
 for (const relative of uiFiles) {
   const source = fs.readFileSync(path.join(root, relative), 'utf8');
@@ -75,6 +90,13 @@ function collectSourceHtml(directory, output = []) {
 let validatedStaticAssets = 0;
 for (const absolute of collectSourceHtml(root)) {
   const source = fs.readFileSync(absolute, 'utf8');
+  for (const match of source.matchAll(/<a\b[^>]*data-ivs-product="([^"]+)"[^>]*>/gi)) {
+    const href = match[0].match(/\bhref="([^"]+)"/)?.[1];
+    if (!href || href !== products[match[1]]) errors.push('Product URL mismatch in ' + path.relative(root, absolute) + ': ' + match[1]);
+  }
+  if (/href="https?:\/\/(?:(?:[\w.-]+\.)?ivslearning\.(?:top|io\.vn)|ivscentercare\.web\.app|centercareivs\.web\.app)/i.test(source)) {
+    errors.push('Legacy product destination in ' + path.relative(root, absolute));
+  }
   const assetPattern = /<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi;
   for (const match of source.matchAll(assetPattern)) {
     const raw = match[1].trim();
