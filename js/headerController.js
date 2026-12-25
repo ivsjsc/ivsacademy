@@ -200,8 +200,11 @@ const IVSHeaderController = {
             this.mobilePanel.classList.remove('is-open');
             this.mobilePanel.setAttribute('aria-hidden', 'true');
             this.mobilePanel.inert = true;
-            const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
-            this.mobileCloseTimer = window.setTimeout(() => this.finishMobileMenuClose(), delay);
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                this.finishMobileMenuClose();
+            } else {
+                this.mobileCloseTimer = window.setTimeout(() => this.finishMobileMenuClose(), 300);
+            }
         }
     },
 
