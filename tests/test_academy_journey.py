@@ -119,7 +119,7 @@ def test_consulting_cards_with_and_without_translations():
                 key = node.get_attribute("data-lang-key")
                 assert locales[lang][key].strip()
                 expect(node).to_have_text(locales[lang][key])
-            expect(page.locator("head title")).to_have_text(locales[lang]["tuvan_page_title"])
+            expect(page).to_have_title(locales[lang]["tuvan_page_title"])
         for width in (390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 900})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
