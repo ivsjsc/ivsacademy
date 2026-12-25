@@ -16,7 +16,8 @@ const uiFiles = [
   ...['lkmamnon', 'lktieuhoc', 'lkthcsthpt', 'lkttnn', 'teachertrain',
     'teacher-lists-available', 'foreign-teacher-services', 'international-partnership',
     'bang-gia-tham-khao-gvnn-ivs', 'ivscelestech', 'ivslanguages', 'steambyivs', 'upskill',
-    'legal_consulting', 'psb_introduction', 'litigation_consulting', 'ivscelestech-tcnoithat'].map(page => 'Pages/' + page + '.html')
+    'legal_consulting', 'psb_introduction', 'litigation_consulting', 'ivscelestech-tcnoithat',
+    'it-training', 'it-software', 'it-hardware', 'it-network', 'it-programming', 'it-robotics'].map(page => 'Pages/' + page + '.html')
 ];
 const products = require('./academy-products.json');
 for (const relative of ['ai/js/loadComponents.js', 'js/global-teacher-hub.js']) {

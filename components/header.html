@@ -186,56 +186,11 @@
     (function(){
         function addOnce(el, event, fn) {
             if (!el) return;
-            if (el.dataset && el.dataset.ivsListenerAttached) return;
+            var key = 'ivsListener' + event;
+            if (el.dataset && el.dataset[key]) return;
             el.addEventListener(event, fn);
-            if (el.dataset) el.dataset.ivsListenerAttached = '1';
+            if (el.dataset) el.dataset[key] = '1';
         }
-
-        // Desktop dropdown toggles (click support)
-        document.querySelectorAll('.desktop-nav-dropdown-toggle').forEach(function(toggle){
-            if (toggle.dataset.ivsDesktopAttached) return;
-            toggle.addEventListener('click', function(e){
-                e.preventDefault();
-                e.stopPropagation();
-                const container = toggle.closest('.desktop-dropdown-container');
-                if (!container) return;
-                const isOpen = container.classList.contains('open');
-                document.querySelectorAll('.desktop-dropdown-container.open').forEach(function(c){
-                    if (c !== container) {
-                        c.classList.remove('open');
-                        const b = c.querySelector('.desktop-nav-dropdown-toggle');
-                        if (b) b.setAttribute('aria-expanded', 'false');
-                    }
-                });
-                container.classList.toggle('open', !isOpen);
-                toggle.setAttribute('aria-expanded', String(!isOpen));
-            });
-            const menu = toggle.closest('.desktop-dropdown-container');
-            function closeMenu() {
-                menu.classList.remove('open');
-                toggle.setAttribute('aria-expanded', 'false');
-            }
-            menu.addEventListener('keydown', function(event) {
-                if (event.key !== 'Escape') return;
-                closeMenu();
-                toggle.focus();
-            });
-            menu.addEventListener('focusout', function(event) {
-                if (!menu.contains(event.relatedTarget)) closeMenu();
-            });
-            toggle.dataset.ivsDesktopAttached = '1';
-        });
-
-        // Close desktop dropdowns on outside click
-        addOnce(document, 'click', function(e){
-            document.querySelectorAll('.desktop-dropdown-container.open').forEach(function(container){
-                if (!container.contains(e.target)) {
-                    container.classList.remove('open');
-                    const btn = container.querySelector('.desktop-nav-dropdown-toggle');
-                    if (btn) btn.setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
 
         function ensureLanguageSystem() {
             if (typeof window.changeLanguage === 'function') return Promise.resolve();
@@ -302,7 +257,8 @@
                 e.stopPropagation();
                 var isOpen = !dropdown.classList.contains('hidden');
                 if (!isOpen && window.IVSHeaderController) {
-                    window.IVSHeaderController.toggleMobileMenu(false);
+                    window.IVSHeaderController.toggleMobileMenu(false, { restoreFocus: false });
+                    window.IVSHeaderController.closeDesktop();
                 }
                 closeLanguageDropdowns(isOpen ? undefined : control.dropdownId);
                 dropdown.classList.toggle('hidden', isOpen);
@@ -313,6 +269,19 @@
                 }
             });
 
+            dropdown.addEventListener('keydown', function(e) {
+                if (!['ArrowDown','ArrowUp','Home','End'].includes(e.key)) return;
+                e.preventDefault();
+                var items = Array.from(dropdown.querySelectorAll('[role="menuitem"]'));
+                var index = items.indexOf(document.activeElement);
+                var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length-1 :
+                    (index + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+                if (items[next]) items[next].focus();
+            });
+            var wrapper = document.getElementById(control.containerId);
+            if (wrapper) wrapper.addEventListener('focusout', function(e) {
+                if (!wrapper.contains(e.relatedTarget)) closeLanguageDropdowns();
+            });
             addOnce(button, 'keydown', function(e) {
                 if (e.key !== 'ArrowDown') return;
                 e.preventDefault();
@@ -395,7 +364,7 @@
 </script>
 
 <!-- Mobile Menu Panel -->
-<div aria-hidden="true" aria-modal="true" aria-labelledby="mobile-menu-title" class="fixed inset-0 md:hidden hidden" id="ivs-mobile-menu-panel" role="dialog" style="z-index:99999;">
+<div aria-hidden="true" aria-modal="true" aria-labelledby="mobile-menu-title" class="fixed inset-0 hidden" id="ivs-mobile-menu-panel" role="dialog" style="z-index:99999;">
     <!-- Backdrop with blur effect and background image -->
     <div aria-hidden="true" class="absolute inset-0 bg-black/60 backdrop-blur-md transition-opacity duration-400 opacity-0" id="ivs-mobile-menu-backdrop" style="background: url('/images/ivsacademy.jpg') center/cover no-repeat, rgba(0,0,0,0.7);"></div>
     <div class="relative w-[88vw] max-w-[380px] h-full bg-[#07111F] ml-auto flex flex-col transform translate-x-full transition-transform duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] rounded-l-3xl shadow-2xl p-2 md:p-4 glass-menu-panel" id="ivs-mobile-menu-container" style="pointer-events: auto; z-index: 100000;">
@@ -434,7 +403,7 @@
             <div class="mobile-menu-group card-menu-group">
                 <h4 class="mobile-menu-group-title">Về IVS</h4>
                 <button aria-controls="submenu-about" aria-expanded="false" class="mobile-submenu-toggle"><span data-lang-key="nav_about_ivs">Về IVS</span><i class="fas fa-chevron-down mobile-submenu-icon"></i></button>
-                <div class="mobile-submenu-content" id="submenu-about">
+                <div class="mobile-submenu-content" aria-hidden="true" inert id="submenu-about">
                     <a class="mobile-submenu-item" data-lang-key="nav_about_us" href="/about.html">Về chúng tôi</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_non_profit" href="/Pages/non-profit.html">Phi lợi nhuận</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_career_opportunities" href="/Pages/careervn.html">Cơ hội nghề nghiệp</a>
@@ -445,7 +414,7 @@
             <div class="mobile-menu-group card-menu-group">
                 <h4 class="mobile-menu-group-title">Giáo dục</h4>
                 <button aria-controls="submenu-services" aria-expanded="false" class="mobile-submenu-toggle"><span data-lang-key="nav_services">Giáo dục</span><i class="fas fa-chevron-down mobile-submenu-icon"></i></button>
-                <div class="mobile-submenu-content" id="submenu-services">
+                <div class="mobile-submenu-content" aria-hidden="true" inert id="submenu-services">
                     <h5 class="mobile-menu-group-sub">Liên kết Giáo dục</h5>
                     <a class="mobile-submenu-item" data-lang-key="nav_services_education_overview" href="/consulting.html">Tổng quan</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_services_education_kindergarten" href="/Pages/lkmamnon.html">Liên kết Mầm non</a>
@@ -465,7 +434,7 @@
             <div class="mobile-menu-group card-menu-group">
                 <h4 class="mobile-menu-group-title">Giải pháp</h4>
                 <button aria-controls="submenu-solutions" aria-expanded="false" class="mobile-submenu-toggle"><span data-lang-key="nav_solutions">Giải pháp</span><i class="fas fa-chevron-down mobile-submenu-icon"></i></button>
-                <div class="mobile-submenu-content" id="submenu-solutions">
+                <div class="mobile-submenu-content" aria-hidden="true" inert id="submenu-solutions">
                     <h5 class="mobile-menu-group-sub" data-lang-key="nav_solutions_tech_title">Công nghệ ứng dụng</h5>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_overview" href="/solutions.html">Tổng quan</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_edtech" href="/Pages/ivscelestech.html">Công nghệ GD</a>
@@ -487,7 +456,7 @@
             <div class="mobile-menu-group card-menu-group">
                 <h4 class="mobile-menu-group-title">Thư Viện</h4>
                 <button aria-controls="submenu-library" aria-expanded="false" class="mobile-submenu-toggle"><span data-lang-key="nav_library">Thư Viện</span><i class="fas fa-chevron-down mobile-submenu-icon"></i></button>
-                <div class="mobile-submenu-content" id="submenu-library">
+                <div class="mobile-submenu-content" aria-hidden="true" inert id="submenu-library">
                     <a class="mobile-submenu-item" data-lang-key="nav_library_gallery" href="/gallery.html">Thư viện</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_library_learning_materials" href="/Pages/tailieu.html">Tài Liệu Học Tập</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_library_stories" href="/Pages/apps/story">Kho truyện</a>
@@ -571,76 +540,47 @@
         position: relative;
     }
 
-    .desktop-dropdown, .desktop-mega-menu {
-        position: absolute;
-        top: 100%;
-        left: 0;
+    #ivs-main-header :is(.desktop-dropdown,.desktop-mega-menu) {
+        position: fixed;
+        top: var(--ivs-menu-top,var(--ivs-header-height,4.5rem));
+        left: var(--ivs-menu-left,12px);
+        width: min(260px, calc(100vw - 24px));
+        max-width: calc(100vw - 24px);
+        margin-top: 0;
         z-index: 50;
-        background: #0F172A;
-        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: #0b1525 !important;
+        border: 1px solid rgba(148,163,184,.24);
         border-radius: 1rem;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-        margin-top: 4px;
+        box-shadow: 0 16px 40px rgba(2,8,23,.32);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-8px);
-        transform-origin: top;
-        transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-        backdrop-filter: blur(16px);
+        pointer-events: none;
+        transform: translateY(-6px) scale(.995);
+        transform-origin: top center;
+        transition: opacity 160ms ease, transform 180ms cubic-bezier(.2,.75,.3,1), visibility 0s linear 180ms;
+        backdrop-filter: none !important;
     }
-
-    /* Invisible hover bridge between button and dropdown */
-    .desktop-dropdown::before,
-    .desktop-mega-menu::before {
-        content: '';
-        position: absolute;
-        top: -12px;
-        left: 0;
-        right: 0;
-        height: 12px;
-        background: transparent;
-    }
-
-    .desktop-dropdown-container:hover:not(:focus-within) .desktop-dropdown,
-    .desktop-dropdown-container:hover:not(:focus-within) .desktop-mega-menu,
-    .desktop-dropdown-container.open .desktop-dropdown,
-    .desktop-dropdown-container.open .desktop-mega-menu,
-    .desktop-dropdown-container .desktop-nav-dropdown-toggle[aria-expanded="true"] + .desktop-dropdown,
-    .desktop-dropdown-container .desktop-nav-dropdown-toggle[aria-expanded="true"] + .desktop-mega-menu {
+    #ivs-main-header .desktop-mega-menu { width: min(780px,calc(100vw - 24px)); }
+    #ivs-main-header .desktop-dropdown-container.open > :is(.desktop-dropdown,.desktop-mega-menu) {
         opacity: 1;
         visibility: visible;
-        transform: translateY(0);
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        transition-delay: 0s;
     }
-
-    .desktop-dropdown { width: 240px; }
-    /* Centre wide menus in the viewport, not underneath the individual trigger. */
-    #ivs-main-header .desktop-mega-menu {
-        position: fixed;
-        top: var(--ivs-header-height, 4.5rem);
-        left: 50%;
-        width: min(780px, calc(100vw - 2rem));
-        max-width: calc(100vw - 2rem);
-        margin-top: 0;
-        transform: translate(-50%, -8px);
+    #ivs-main-header .desktop-mega-menu > .grid { display:grid; gap:1.25rem; padding:1.25rem; }
+    #ivs-main-header .desktop-mega-menu > .grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #ivs-main-header .desktop-mega-menu > .grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    #ivs-main-header .desktop-mega-menu > .grid > div { min-width:0; }
+    #ivs-main-header .desktop-nav-dropdown-toggle > i { transition:transform 160ms ease; }
+    #ivs-main-header .desktop-nav-dropdown-toggle[aria-expanded="true"] > i { transform:rotate(180deg); }
+    #ivs-main-header #lang-dropdown:not(.hidden),
+    #ivs-main-header #mobile-lang-dropdown:not(.hidden) {
+        background:#0b1525!important; animation:ivs-header-reveal 160ms ease-out both;
     }
-    #ivs-main-header .desktop-mega-menu > .grid {
-        display: grid;
-        gap: 1.25rem;
-        padding: 1.25rem;
-    }
-    #ivs-main-header .desktop-mega-menu > .grid-cols-2 {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    #ivs-main-header .desktop-mega-menu > .grid-cols-3 {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    #ivs-main-header .desktop-mega-menu > .grid > div {
-        min-width: 0;
-    }
-    #ivs-main-header .desktop-dropdown-container:hover:not(:focus-within) .desktop-mega-menu,
-    #ivs-main-header .desktop-dropdown-container.open .desktop-mega-menu,
-    #ivs-main-header .desktop-nav-dropdown-toggle[aria-expanded="true"] + .desktop-mega-menu {
-        transform: translate(-50%, 0);
+    @keyframes ivs-header-reveal {
+        from { opacity:0; transform:translateY(-5px); }
+        to { opacity:1; transform:translateY(0); }
     }
 
     .dropdown-item {
@@ -651,7 +591,7 @@
         padding: 10px 14px;
         color: var(--ivs-text-secondary);
         border-radius: 0.5rem;
-        transition: all 0.2s ease;
+        transition: background-color 150ms ease, color 150ms ease;
         position: relative;
         font-size: 0.9rem;
         font-weight: 500;
@@ -660,7 +600,7 @@
     .dropdown-item:hover {
         color: #ffffff;
         background-color: rgba(255, 122, 24, 0.15);
-        padding-left: 18px;
+        /* Do not shift the menu label on hover; maintain a stable target. */
     }
 
     .dropdown-item i {
@@ -668,7 +608,7 @@
     }
 
     .dropdown-item:hover i {
-        transform: scale(1.15);
+        transform: translateX(2px);
     }
 
     .flag-circle {
@@ -724,49 +664,45 @@
     }
 
     #ivs-mobile-menu-panel {
-        position: fixed;
-        inset: 0;
-        width: 100vw;
-        height: 100dvh;
-        display: flex;
-        align-items: stretch;
-        justify-content: flex-end;
-        background: transparent;
-        transition: opacity 0.3s, visibility 0.3s;
+        position: fixed; inset: 0; width: 100%; height: 100dvh;
+        display: flex; justify-content:flex-end; align-items:stretch;
+        opacity:0; visibility:hidden; pointer-events:none;
+        transition:opacity 200ms ease, visibility 0s linear 280ms;
     }
-    
-    #ivs-mobile-menu-panel.hidden {
-        visibility: hidden;
-    }
-
+    #ivs-mobile-menu-panel.hidden { display:none!important; }
+    #ivs-mobile-menu-panel.is-open { opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
     #ivs-mobile-menu-backdrop {
-        position: absolute;
-        inset: 0;
-        background: url('/images/ivsacademy.jpg') center/cover no-repeat, rgba(0,0,0,0.7);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        opacity: 0.98;
-        transition: opacity 0.3s;
-        pointer-events: auto;
+        position:absolute; inset:0; opacity:0;
+        transition:opacity 200ms ease; pointer-events:auto;
     }
-
+    #ivs-mobile-menu-panel.is-open #ivs-mobile-menu-backdrop { opacity:1; }
     #ivs-mobile-menu-container {
-        border-top-left-radius: 2rem;
-        border-bottom-left-radius: 2rem;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-        background: #07111F;
-        padding: 1.5rem;
-        width: min(88vw, 360px);
-        max-width: 360px;
-        height: 100dvh;
-        overflow-y: auto;
-        transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
-        pointer-events: auto;
-        z-index: 100000;
+        border-radius:1.5rem 0 0 1.5rem;
+        box-shadow:0 12px 32px rgba(0,0,0,.4); background:#07111F;
+        padding:1rem; width:min(94vw,27rem); max-width:min(94vw,27rem);
+        height:100dvh; overflow-y:auto; overscroll-behavior:contain; margin-left:auto;
+        transform:translateX(100%) !important;
+        transition:transform 260ms cubic-bezier(.2,.75,.25,1); pointer-events:auto;
     }
-
-    #ivs-mobile-menu-panel[aria-hidden="false"] #ivs-mobile-menu-container {
-        transform: translateX(0) !important;
+    #ivs-mobile-menu-panel.is-open #ivs-mobile-menu-container { transform:translateX(0) !important; }
+    #ivs-mobile-main-nav .mobile-submenu-content {
+        display:grid; grid-template-rows:0fr; max-height:none;
+        opacity:0; visibility:hidden; overflow:hidden; padding:0!important;
+        transition:grid-template-rows 220ms ease, opacity 160ms ease, visibility 0s linear 220ms;
+    }
+    #ivs-mobile-main-nav .mobile-submenu-inner { min-height:0; overflow:hidden; }
+    #ivs-mobile-main-nav .mobile-submenu-toggle[aria-expanded="true"] + .mobile-submenu-content {
+        grid-template-rows:1fr; opacity:1; visibility:visible; transition-delay:0s;
+    }
+    #ivs-mobile-main-nav .mobile-submenu-toggle { width:100%; justify-content:space-between; text-align:left; }
+    #ivs-mobile-main-nav .mobile-submenu-icon { margin-left:auto; transition:transform 180ms ease; }
+    #ivs-mobile-main-nav .mobile-submenu-toggle[aria-expanded="true"] .mobile-submenu-icon { transform:rotate(180deg); }
+    @media(prefers-reduced-motion:reduce) {
+        #ivs-main-header :is(.desktop-dropdown,.desktop-mega-menu,.desktop-nav-dropdown-toggle > i,#lang-dropdown,#mobile-lang-dropdown),
+        #ivs-mobile-menu-panel,#ivs-mobile-menu-container,#ivs-mobile-menu-backdrop,
+        #ivs-mobile-main-nav .mobile-submenu-content,#ivs-mobile-main-nav .mobile-submenu-icon {
+            transition:none!important; animation:none!important;
+        }
     }
 
     .mobile-nav-link, .mobile-submenu-toggle, .mobile-submenu-item {

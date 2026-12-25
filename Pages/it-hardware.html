@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi" class="scroll-smooth" data-ivs-family="marketing">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,15 +24,16 @@
   <meta name="twitter:description" content="Khám phá cấu tạo PC, đọc cấu hình, tháo lắp an toàn, chẩn đoán lỗi và micro:bit IoT trong lộ trình IT Foundation &amp; Discovery 40 tuần.">
   <meta name="twitter:image" content="https://ivsacademy.edu.vn/images/pages/ivscelestech/it-learners.png">
   
-  <link rel="icon" href="/images/logo/logo.svg" type="image/x-icon">
+  <link rel="icon" href="/images/logo/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/tailwind.css">
-  <link rel="stylesheet" href="../css/it-training-v2.css">
+  <link rel="stylesheet" href="/css/it-training-v2.css?v=20261225.3">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/experience.css?v=20261225.1" data-ivs-experience="2026">
   <script defer src="/js/language-init.js?v=20260821.6"></script>
-  <script defer src="../js/it-training-v2.js"></script>
+  <script defer src="/js/it-training-v2.js?v=20261225.3"></script>
   
   <!-- Structured Data: Course -->
   <script type="application/ld+json">
@@ -95,41 +96,49 @@
   }
   </script>
 </head>
-<body class="theme-hardware">
+<body class="it-academy-page theme-hardware">
 
-<a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+<a class="skip-link" href="#main-content"><span data-lang-key="ux_academy_skip">Bỏ qua đến nội dung chính</span></a>
 <!-- Header Placeholder -->
 <header id="header-placeholder" aria-label="Điều hướng chính"></header>
 
 
 <main id="main-content">
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="container hero-layout">
       <div class="hero-copy">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><a href="/Pages/it-training.html">Đào tạo IT</a><span>/</span><span>Phần cứng &amp; IoT</span></nav>
-        <div class="hero-badge"><i class="fa-solid fa-microchip"></i> Giai đoạn 3 · Tuần 9–12 + Track tuần 27</div>
-        <h1>Hiểu đúng <span class="gradient-text">Phần cứng &amp; IoT</span></h1>
-        <p>Học viên quan sát, nhận diện và xử lý sự cố theo checklist trong môi trường Lab an toàn, sau đó trải nghiệm cảm biến và điều khiển bằng micro:bit.</p>
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/"><span data-lang-key="it26_home">Trang chủ</span></a><span>/</span><a href="/Pages/it-training.html"><span data-lang-key="it26_training">Đào tạo IT</span></a><span aria-hidden="true">/</span><span data-lang-key="it26_hardware">Phần cứng &amp; IoT</span></nav>
+        <div class="hero-badge"><i class="fa-solid fa-microchip"></i> <span  data-lang-key="it26_hardware_badge">Giai đoạn 3 · Tuần 9–12 + Track tuần 27</span></div>
+        <h1  data-lang-key="it26_hardware_headline">Hiểu đúng phần cứng và IoT</h1>
+        <p  data-lang-key="it26_hardware_lead">Học viên quan sát, nhận diện và xử lý sự cố theo checklist trong môi trường Lab an toàn, sau đó trải nghiệm cảm biến và điều khiển bằng micro:bit.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/contact.html?topic=hardware&amp;source=it-hardware-page"><i class="fa-solid fa-calendar-check"></i> Đăng ký tư vấn chuyên đề</a>
-          <a class="btn btn-secondary" href="#learning"><i class="fa-solid fa-list-check"></i> Xem nội dung học</a>
+          <a class="btn btn-primary" href="/contact.html?topic=hardware&amp;source=it-hardware-page"><i class="fa-solid fa-calendar-check"></i> <span data-lang-key="it26_consult">Đăng ký tư vấn chuyên đề</span></a>
+          <a class="btn btn-secondary" href="#learning"><i class="fa-solid fa-list-check"></i> <span data-lang-key="it26_nav_learning">Nội dung học</span></a>
         </div>
       </div>
       <aside class="hero-panel" aria-label="Tóm tắt chuyên đề">
-        <p class="hero-panel-title"><strong>Vị trí trong lộ trình 40 tuần</strong></p>
+        <p class="hero-panel-title" data-lang-key="it26_position">Vị trí trong lộ trình 40 tuần</p>
         <div class="hero-facts">
-          <div class="hero-fact"><strong>Tuần 9–12</strong><span>Phần cứng máy tính</span></div>
-          <div class="hero-fact"><strong>Tuần 27</strong><span>IoT Foundation</span></div>
-          <div class="hero-fact"><strong>2 Open Lab</strong><span>Tuần 12 và 28</span></div>
-          <div class="hero-fact"><strong>Điện áp thấp</strong><span>Thiết bị giáo dục an toàn</span></div>
+          <div class="hero-fact"><strong  data-lang-key="it26_hardware_fact1">Tuần 9–12</strong><span  data-lang-key="it26_hardware_fact1_desc">Phần cứng máy tính</span></div>
+          <div class="hero-fact"><strong  data-lang-key="it26_hardware_fact2">Tuần 27</strong><span  data-lang-key="it26_hardware_fact2_desc">IoT Foundation</span></div>
+          <div class="hero-fact"><strong  data-lang-key="it26_hardware_fact3">2 Open Lab</strong><span  data-lang-key="it26_hardware_fact3_desc">Tuần 12 và 28</span></div>
+          <div class="hero-fact"><strong  data-lang-key="it26_hardware_fact4">Điện áp thấp</strong><span  data-lang-key="it26_hardware_fact4_desc">Thiết bị giáo dục an toàn</span></div>
         </div>
-        <div class="note">Arduino/ESP32 và thiết bị nâng cao chỉ được cân nhắc sau khi đã có dữ liệu thiên hướng; micro:bit là lựa chọn nền tảng ưu tiên trong gói 34.500.000đ (40 tuần).</div>
+        <div class="note" data-lang-key="it26_hardware_note">Arduino/ESP32 và thiết bị nâng cao chỉ được cân nhắc sau khi đã có dữ liệu thiên hướng; micro:bit là lựa chọn nền tảng ưu tiên trong gói 34.500.000đ (40 tuần).</div>
       </aside>
     </div>
   </section>
 
-  <section id="learning" class="section">
+<nav class="it-nav" aria-label="Nội dung chuyên đề"><div class="container">
+    <a href="#learning"><span data-lang-key="it26_nav_learning">Nội dung học</span></a>
+    <a href="#portfolio"><span data-lang-key="it26_nav_portfolio">Sản phẩm học tập</span></a>
+    <a href="#timeline"><span data-lang-key="it26_nav_timeline">Tiến trình</span></a>
+    <a href="#faq"><span data-lang-key="it26_nav_faq">Câu hỏi thường gặp</span></a>
+    <a href="#it-contact"><span data-lang-key="it26_nav_contact">Tư vấn</span></a>
+  </div></nav>
+  <div class="container locale-note" id="it-locale-note" hidden><p data-lang-key="it26_detail_language">Nội dung chuyên đề hiện trình bày bằng tiếng Việt.</p></div>
+  <section id="learning" class="section" lang="vi">
     <div class="container">
       <div class="section-heading center">
         <span class="eyebrow">Nội dung nền tảng</span>
@@ -147,7 +156,7 @@
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="portfolio" lang="vi">
     <div class="container split">
       <div>
         <div class="section-heading">
@@ -176,7 +185,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="timeline" lang="vi">
     <div class="container split">
       <div>
         <div class="section-heading">
@@ -206,7 +215,7 @@
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="next-steps" lang="vi">
     <div class="container">
       <div class="section-heading center">
         <span class="eyebrow">Sau giai đoạn nền tảng</span>
@@ -233,7 +242,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="faq" lang="vi">
     <div class="container">
       <div class="section-heading center"><span class="eyebrow">FAQ</span><h2 class="section-title">Câu hỏi thường gặp</h2></div>
       <div class="faq">
@@ -257,7 +266,7 @@
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section section-alt" id="it-contact" lang="vi">
     <div class="container">
       <div class="cta-band">
         <div>
@@ -268,7 +277,7 @@
             <a class="card-link" href="/Pages/it-training.html">Xem lộ trình 40 tuần <i class="fa-solid fa-arrow-right"></i></a>
           </div>
         </div>
-        <a class="btn btn-primary" href="/contact.html?topic=hardware&amp;source=it-hardware-cta"><i class="fa-solid fa-paper-plane"></i> Nhận tư vấn lộ trình</a>
+        <a class="btn btn-primary" href="/contact.html?topic=hardware&amp;source=it-hardware-cta"><i class="fa-solid fa-paper-plane"></i> <span data-lang-key="it26_consult">Đăng ký tư vấn chuyên đề</span></a>
       </div>
     </div>
   </section>
@@ -278,9 +287,9 @@
 <footer id="footer-placeholder"></footer>
 <div id="fab-container-placeholder"></div>
 
-<div class="mobile-cta">
-  <a class="btn btn-primary" href="/contact.html?topic=hardware&amp;source=it-hardware-mobile"><i class="fa-solid fa-calendar-check"></i> Đăng ký tư vấn lộ trình</a>
-</div>
-<script src="/ai/js/loadComponents.js?v=20260821.6" defer></script>
+<script defer src="/js/utils.js"></script>
+<script defer src="/js/language.js?v=20260821.6"></script>
+<script defer src="/ai/js/fabController.js"></script>
+<script defer src="/ai/js/loadComponents.js?v=20260821.6"></script>
 </body>
 </html>

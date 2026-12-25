@@ -302,3 +302,131 @@ def test_teacher_directory_search_details_and_error_state():
         expect(page.locator("#teacher-load-error")).to_be_visible()
         expect(page.locator("#no-results-state")).to_be_hidden()
         browser.close()
+
+
+def test_it_training_navigation_filters_faq_and_private_consultation():
+    root = Path(__file__).resolve().parents[1]
+    locale = {lang: json.loads((root / "lang" / f"{lang}.json").read_text(encoding="utf-8"))
+              for lang in ("vi", "en", "zh")}
+    routes = ["training", "software", "hardware", "network", "programming", "robotics"]
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        context.route("**/*", lambda route: route.continue_() if route.request.method == "GET" else route.abort())
+        page = context.new_page()
+        nojs = browser.new_context(java_script_enabled=False).new_page()
+        for route in routes:
+            url = "http://localhost:8000/Pages/it-" + route + ".html"
+            nojs.goto(url, wait_until="domcontentloaded")
+            expect(nojs.locator("main h1")).not_to_be_empty()
+            expect(nojs.locator(".faq details").first).to_be_visible()
+            page.goto(url, wait_until="domcontentloaded")
+            expect(page.locator("#ivs-main-header")).to_be_visible()
+            page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
+            for lang in ("vi", "en", "zh"):
+                page.evaluate("lang => window.changeLanguage(lang)", lang)
+                for node in page.locator("main [data-lang-key]").all():
+                    key = node.get_attribute("data-lang-key")
+                    expect(node).to_have_text(locale[lang][key].strip())
+                for width in (320, 390, 768, 1024, 1440):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    assert page.locator(".hero-layout").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    assert page.locator(".hero").evaluate(
+                        "el => el.getBoundingClientRect().top >= document.querySelector('#ivs-main-header').getBoundingClientRect().bottom - 1"
+                    )
+            if route != "training":
+                expect(page.locator("#it-locale-note")).to_be_visible()
+                page.evaluate("window.changeLanguage('vi')")
+                expect(page.locator("#it-locale-note")).to_be_hidden()
+            page.locator(".faq details summary").first.press("Enter")
+            expect(page.locator(".faq details").first).to_have_attribute("open", "")
+        page.goto("http://localhost:8000/Pages/it-training.html")
+        expect(page.locator("#course-cards-grid .course-card:visible")).to_have_count(6)
+        for route in routes[1:]:
+            page.locator(f'#course-filter-container [data-filter="{route}"]').click()
+            expect(page.locator(f'#course-filter-container [data-filter="{route}"]')).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#course-cards-grid .course-card:visible")).to_have_count(1)
+            expect(page.locator(f'#course-cards-grid [data-category="{route}"]')).to_be_visible()
+            expect(page.locator("#course-filter-count")).to_have_text("1")
+        page.locator('#course-filter-container [data-filter="all"]').click()
+        expect(page.locator("#course-cards-grid .course-card:visible")).to_have_count(6)
+        consult = page.locator("#consult-form form")
+        assert consult.locator('input[name="fullname"],input[name="email"],input[name="phone"]').count() == 0
+        consult.locator('select[name="topic"]').select_option("programming")
+        consult.locator('button[type="submit"]').click()
+        expect(page).to_have_url("http://localhost:8000/contact.html?topic=programming")
+        expect(page.locator("#partnership-contact-context")).to_be_visible()
+        expect(page.locator('input[name="source_page"]')).to_have_value("contact.html?topic=programming")
+        expect(page.locator("#message")).to_have_value("")
+        browser.close()
+
+
+def test_shared_header_menu_geometry_keyboard_pointer_and_mobile():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        page.goto("http://localhost:8000/Pages/it-training.html", wait_until="domcontentloaded")
+        menus = page.locator("#ivs-main-header .desktop-dropdown-container")
+        expect(menus).to_have_count(4)
+        # Wait for controller to materialise aria-controls.
+        expect(menus.first.locator("button")).to_have_attribute("aria-expanded", "false")
+        page.wait_for_function("window.IVSHeaderController && window.IVSHeaderController._ivs_initialized")
+        for width in (1200, 1440, 1920):
+            page.set_viewport_size({"width": width, "height": 900})
+            for index in range(4):
+                menu = menus.nth(index)
+                trigger = menu.locator(".desktop-nav-dropdown-toggle")
+                panel = menu.locator(".desktop-dropdown, .desktop-mega-menu")
+                trigger.hover()
+                expect(trigger).to_have_attribute("aria-expanded", "true")
+                expect(panel).to_have_attribute("aria-hidden", "false")
+                expect(page.locator(".desktop-nav-dropdown-toggle[aria-expanded='true']")).to_have_count(1)
+                assert panel.evaluate(
+                    "el => {const r=el.getBoundingClientRect();return r.left>=0 && r.right<=document.documentElement.clientWidth+1 && r.top>=document.querySelector('#ivs-main-header').getBoundingClientRect().bottom-1;}"
+                )
+                panel.locator("a").first.hover()
+                expect(trigger).to_have_attribute("aria-expanded", "true")
+                page.mouse.move(4, 600)
+                expect(trigger).to_have_attribute("aria-expanded", "false")
+        trigger = menus.nth(1).locator(".desktop-nav-dropdown-toggle")
+        panel = menus.nth(1).locator(".desktop-mega-menu")
+        trigger.focus()
+        trigger.press("ArrowDown")
+        expect(trigger).to_have_attribute("aria-expanded", "true")
+        expect(panel.locator("a").first).to_be_focused()
+        page.keyboard.press("End")
+        expect(panel.locator("a").last).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(trigger).to_be_focused()
+        expect(trigger).to_have_attribute("aria-expanded", "false")
+        page.locator("#lang-main-btn").click()
+        expect(page.locator("#lang-dropdown")).to_be_visible()
+        page.keyboard.press("End")
+        expect(page.locator("#lang-dropdown [role='menuitem']").last).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(page.locator("#lang-dropdown")).to_be_hidden()
+        # Mobile panel remains reliable across both mobile and tablet widths
+        # and has a deterministic closed state with reduced motion.
+        page.emulate_media(reduced_motion="reduce")
+        for width in (390, 768, 1024):
+            page.set_viewport_size({"width": width, "height": 900})
+            mobile_open = page.locator("#mobile-menu-open-btn")
+            mobile_panel = page.locator("#ivs-mobile-menu-panel")
+            mobile_open.click()
+            expect(mobile_panel).to_have_attribute("aria-hidden", "false")
+            expect(page.locator("#mobile-menu-close-btn")).to_be_focused()
+            toggle = mobile_panel.locator('[aria-controls="submenu-services"]')
+            toggle.click()
+            expect(toggle).to_have_attribute("aria-expanded", "true")
+            expect(mobile_panel.locator("#submenu-services")).to_have_attribute("aria-hidden", "false")
+            expect(mobile_panel.locator('#submenu-services a[href="/Pages/it-training.html"]')).to_be_visible()
+            other = mobile_panel.locator('[aria-controls="submenu-solutions"]')
+            other.click()
+            expect(toggle).to_have_attribute("aria-expanded", "false")
+            expect(other).to_have_attribute("aria-expanded", "true")
+            page.keyboard.press("Escape")
+            expect(mobile_panel).to_be_hidden()
+            expect(mobile_open).to_be_focused()
+            assert page.evaluate("!document.body.classList.contains('menu-open')")
+        browser.close()

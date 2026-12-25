@@ -75,7 +75,9 @@
 
   // Only recognized Academy links may set a visible consultation context.
   function initializePartnershipContext(form) {
-    const interest = new URLSearchParams(window.location.search).get('interest') || new URLSearchParams(window.location.search).get('service');
+    const params = new URLSearchParams(window.location.search);
+    const paramName = ['interest', 'service', 'topic'].find(name => params.has(name));
+    const interest = paramName ? params.get(paramName) : null;
     const topics = new Map([
       ['kindergarten_partnership', 'nav_services_education_kindergarten'],
       ['school_partnership_primary', 'nav_services_education_primary'],
@@ -97,7 +99,13 @@
       ['foreign-teacher-center-biz', 'quote_package_center_biz_title'],
       ['foreign-teacher-fulltime', 'quote_package_fulltime_title'],
       ['interior_design', 'edtech26_interior'],
-      ['interior_design_final_cta', 'edtech26_interior']
+      ['interior_design_final_cta', 'edtech26_interior'],
+      ['full-40w', 'it26_consult_full'],
+      ['software', 'it26_software'],
+      ['hardware', 'it26_hardware'],
+      ['network', 'it26_network'],
+      ['programming', 'it26_programming'],
+      ['robotics', 'it26_robotics']
     ]);
     if (!topics.has(interest)) return;
     const box = document.getElementById('partnership-contact-context');
@@ -120,7 +128,7 @@
     window.addEventListener('translationsLoaded', updateTopic);
     window.addEventListener('languageChanged', updateTopic);
     // Preserve the established payload schema and user-entered message.
-    form.elements.source_page.value = 'contact.html?' + (new URLSearchParams(window.location.search).has('interest') ? 'interest=' : 'service=') + interest;
+    form.elements.source_page.value = 'contact.html?' + paramName + '=' + interest;
   }
 
   document.addEventListener('DOMContentLoaded', () => {
