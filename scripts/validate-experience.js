@@ -12,10 +12,11 @@ const locales = Object.fromEntries(['vi', 'en', 'zh'].map(language => [
 const errors = [];
 const warnings = [];
 const uiFiles = [
-  'index.html', 'components/header.html', 'components/footer.html', 'contact.html', 'consulting.html',
+  'index.html', 'components/header.html', 'components/footer.html', 'contact.html', 'consulting.html', 'solutions.html', 'education.html',
   ...['lkmamnon', 'lktieuhoc', 'lkthcsthpt', 'lkttnn', 'teachertrain',
     'teacher-lists-available', 'foreign-teacher-services', 'international-partnership',
-    'bang-gia-tham-khao-gvnn-ivs'].map(page => 'Pages/' + page + '.html')
+    'bang-gia-tham-khao-gvnn-ivs', 'ivscelestech', 'ivslanguages', 'steambyivs', 'upskill',
+    'legal_consulting', 'psb_introduction', 'litigation_consulting', 'ivscelestech-tcnoithat'].map(page => 'Pages/' + page + '.html')
 ];
 const products = require('./academy-products.json');
 for (const relative of ['ai/js/loadComponents.js', 'js/global-teacher-hub.js']) {

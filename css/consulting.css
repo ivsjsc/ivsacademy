@@ -1,4 +1,5 @@
-/* Consulting page: scoped to avoid affecting legacy service pages. */
+/* Shared service directories: scoped to avoid affecting legacy service pages. */
+.consulting-page #header-placeholder { min-height: var(--ivs-header-height, 4.5rem); }
 .consulting-main {
     background: #f1f6fa;
     color: #102745;
@@ -193,3 +194,31 @@
     .consulting-main .consulting-actions { align-items: stretch; flex-direction: column; }
     .consulting-main .consulting-nav .consulting-wrap { align-items: flex-start; flex-direction: column; gap: 0; }
 }
+
+/* Quote comparison and teacher directory share the service page reading surface. */
+.consulting-main .quote-price { color: #154eb7; font-size: 1.65rem; font-weight: 800; }
+.consulting-main .quote-features { margin: 0; padding-inline-start: 1.25rem; color: #37516d; font-size: .95rem; }
+.consulting-main .quote-features li { margin-block: .3rem; list-style: disc; }
+.consulting-main .consulting-card .consulting-button { margin-top: auto; align-self: stretch; }
+.teacher-directory .teacher-search input { background: white; color: #102745; border: 1px solid #b8cadd; }
+.teacher-directory .teacher-search input::placeholder { color: #50667c; }
+.teacher-directory .teacher-search i { color: #37516d; }
+.teacher-directory #teacher-list-container { gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.teacher-directory .teacher-card { color: #102745; background: white; border: 1px solid #d1e0ec; display: flex; flex-direction: column; }
+.teacher-directory .teacher-card img { width: 100%; height: 15rem; object-fit: cover; }
+.teacher-directory .teacher-card > div { display: flex; flex-direction: column; flex: 1; }
+.teacher-directory .teacher-card h2 { font-size: 1.2rem; margin: 0; color: #102745; }
+.teacher-directory .teacher-card dl { color: #37516d; flex: 1; }
+.teacher-directory .teacher-card dt { color: #095aad; }
+.teacher-directory .teacher-card .teacher-details { align-self: flex-start; background: #154eb7; color: white; }
+.teacher-directory #teacher-load-error { padding: 1rem; background: #fff; border-radius: .7rem; border: 1px solid #d1e0ec; }
+.teacher-directory-page #teacher-modal { z-index: 1100; }
+.teacher-directory-page #modal-content { background: white; color: #102745; }
+.teacher-directory-page #modal-content h2 { color: #102745; }
+.teacher-directory-page #modal-content dl, .teacher-directory-page #modal-content button { color: #37516d; }
+.teacher-directory-page #modal-content dt { color: #095aad; }
+/* Card text and buttons have explicit accessible focus/contrast. */
+.consulting-main .consulting-card[data-directory-card]:not([href]):hover { border-color: #d1e0ec; box-shadow: none; }
+.consulting-main .gallery-grid figure { margin: 0; padding: 0; overflow: hidden; }
+.consulting-main .gallery-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.consulting-main .gallery-grid figcaption { padding: .85rem 1rem; font-weight: 700; }

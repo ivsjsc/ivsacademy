@@ -75,14 +75,29 @@
 
   // Only recognized Academy links may set a visible consultation context.
   function initializePartnershipContext(form) {
-    const interest = new URLSearchParams(window.location.search).get('interest');
+    const interest = new URLSearchParams(window.location.search).get('interest') || new URLSearchParams(window.location.search).get('service');
     const topics = new Map([
       ['kindergarten_partnership', 'nav_services_education_kindergarten'],
       ['school_partnership_primary', 'nav_services_education_primary'],
       ['primary_english', 'lkth_collab_lang_title'],
       ['school_partnership_secondary', 'nav_services_education_secondary_high'],
       ['school_partnership_secondary_gallery', 'nav_services_education_secondary_high'],
-      ['language_center_partnership', 'nav_services_education_language_centers']
+      ['language_center_partnership', 'nav_services_education_language_centers'],
+      ['solutions', 'solutions26_title'],
+      ['education', 'education26_title'],
+      ['edtech', 'edtech26_title'],
+      ['steam_programmes', 'steam26_title'],
+      ['language_programmes', 'languages26_title'],
+      ['upskill', 'upskill26_title'],
+      ['psb_legal', 'psb26_title'],
+      ['legal_consulting', 'legal26_title'],
+      ['litigation_consulting', 'civil26_title'],
+      ['foreign_teacher_quote', 'quote26_intro'],
+      ['foreign-teacher-school', 'quote_package_school_title'],
+      ['foreign-teacher-center-biz', 'quote_package_center_biz_title'],
+      ['foreign-teacher-fulltime', 'quote_package_fulltime_title'],
+      ['interior_design', 'edtech26_interior'],
+      ['interior_design_final_cta', 'edtech26_interior']
     ]);
     if (!topics.has(interest)) return;
     const box = document.getElementById('partnership-contact-context');
@@ -98,14 +113,14 @@
     };
     function updateTopic() {
       const value = message(key);
-      topic.textContent = value === key ? vietnamese[key] : value;
+      topic.textContent = value === key ? (vietnamese[key] || '') : value;
+      box.hidden = !topic.textContent;
     }
     updateTopic();
     window.addEventListener('translationsLoaded', updateTopic);
     window.addEventListener('languageChanged', updateTopic);
-    box.hidden = false;
     // Preserve the established payload schema and user-entered message.
-    form.elements.source_page.value = 'contact.html?interest=' + interest;
+    form.elements.source_page.value = 'contact.html?' + (new URLSearchParams(window.location.search).has('interest') ? 'interest=' : 'service=') + interest;
   }
 
   document.addEventListener('DOMContentLoaded', () => {

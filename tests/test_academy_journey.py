@@ -123,7 +123,7 @@ def test_consulting_cards_with_and_without_translations():
         for width in (390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 900})
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-        expect(page.locator('[data-consulting-card="languages"]')).to_have_attribute("href", "/contact.html")
+        expect(page.locator('[data-consulting-card="languages"]')).to_have_attribute("href", "/Pages/ivslanguages.html")
         expect(page.locator(".consulting-contact a")).to_have_attribute("href", "/contact.html")
         browser.close()
 
@@ -191,4 +191,111 @@ def test_partnership_pages_responsive_multilingual_and_contact_context():
         page.goto("http://localhost:8000/contact.html?interest=unknown")
         expect(page.locator("#partnership-contact-context")).to_be_hidden()
         expect(page.locator('input[name="source_page"]')).to_have_value("contact.html")
+        browser.close()
+
+
+def test_solution_directory_pages_and_navigation():
+    root = Path(__file__).resolve().parents[1]
+    locales = {lang: json.loads((root / "lang" / f"{lang}.json").read_text(encoding="utf-8"))
+               for lang in ("vi", "en", "zh")}
+    pages = {
+        "/solutions.html": 6, "/education.html": 8,
+        "/Pages/ivscelestech.html": 4, "/Pages/steambyivs.html": 4,
+        "/Pages/ivslanguages.html": 5, "/Pages/upskill.html": 6,
+        "/Pages/psb_introduction.html": 6, "/Pages/legal_consulting.html": 6,
+        "/Pages/litigation_consulting.html": 3,
+        "/Pages/bang-gia-tham-khao-gvnn-ivs.html": 3,
+        "/Pages/ivscelestech-tcnoithat.html": 10,
+    }
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        context.route("**/*", lambda route: route.continue_()
+                      if route.request.method == "GET" else route.abort())
+        page = context.new_page()
+        fallback_context = browser.new_context(java_script_enabled=False)
+        fallback = fallback_context.new_page()
+        for route, count in pages.items():
+            url = "http://localhost:8000" + route
+            fallback.goto(url, wait_until="domcontentloaded")
+            expect(fallback.locator("main h1")).not_to_be_empty()
+            expect(fallback.locator("[data-directory-card]")).to_have_count(count)
+            page.goto(url, wait_until="domcontentloaded")
+            expect(page.locator("#ivs-main-header")).to_be_visible()
+            expect(page.locator("[data-directory-card]")).to_have_count(count)
+            page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
+            for lang in ("vi", "en", "zh"):
+                page.evaluate("lang => window.changeLanguage(lang)", lang)
+                for node in page.locator("main [data-lang-key]").all():
+                    key = node.get_attribute("data-lang-key")
+                    expect(node).to_have_text(locales[lang][key].strip())
+                for width in (390, 768, 1024, 1440):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                    assert page.locator(".consulting-hero").evaluate(
+                        "el => el.getBoundingClientRect().top >= document.querySelector('#ivs-main-header').getBoundingClientRect().bottom - 1"
+                    )
+        # Legacy aliases must lead to real pages rather than returning placeholder text.
+        for source, target in [
+            ("/Pages/education.html", "/education.html"),
+            ("/Pages/edtech.html", "/Pages/ivscelestech.html"),
+            ("/Pages/consulting.html", "/consulting.html")
+        ]:
+            page.goto("http://localhost:8000" + source)
+            expect(page).to_have_url("http://localhost:8000" + target)
+        # Quote package and new enquiry interest context, no real form submission.
+        page.goto("http://localhost:8000/Pages/bang-gia-tham-khao-gvnn-ivs.html")
+        page.locator('[data-directory-card="school"] a').click()
+        expect(page.locator("#partnership-contact-context")).to_be_visible()
+        expect(page.locator('input[name="source_page"]')).to_have_value(
+            "contact.html?service=foreign-teacher-school"
+        )
+        expect(page.locator("#message")).to_have_value("")
+        page.goto("http://localhost:8000/solutions.html")
+        page.locator("#directory-contact a").click()
+        expect(page.locator("#partnership-contact-context")).to_be_visible()
+        expect(page.locator('input[name="source_page"]')).to_have_value("contact.html?interest=solutions")
+        expect(page.locator("#message")).to_have_value("")
+        # Ensure the two wide menus fit the viewport at desktop widths.
+        page.goto("http://localhost:8000/solutions.html")
+        for width in (1200, 1440, 1920):
+            page.set_viewport_size({"width": width, "height": 900})
+            for key in ("nav_services", "nav_solutions"):
+                toggle = page.locator(f'.desktop-nav-dropdown-toggle:has([data-lang-key="{key}"])')
+                expect(toggle).to_be_visible()
+                toggle.click()
+                mega = toggle.locator("xpath=following-sibling::div[contains(@class,'desktop-mega-menu')]")
+                expect(mega).to_be_visible()
+                assert mega.evaluate(
+                    "el => {const r=el.getBoundingClientRect(); return r.left >= -1 && r.right <= window.innerWidth + 1}"
+                )
+                page.keyboard.press("Escape")
+        browser.close()
+
+
+def test_teacher_directory_search_details_and_error_state():
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page(viewport={"width": 390, "height": 844})
+        page.goto("http://localhost:8000/Pages/teacher-lists-available.html")
+        cards = page.locator("#teacher-list-container .teacher-card")
+        expect(cards.first).to_be_visible()
+        first_name = cards.first.locator("h2").inner_text()
+        search = page.locator("#teacher-search-input")
+        search.fill(first_name)
+        expect(cards.first.locator("h2")).to_have_text(first_name)
+        cards.first.locator(".teacher-details").click()
+        expect(page.locator("#teacher-modal")).to_be_visible()
+        expect(page.locator("#teacher-modal-title")).to_have_text(first_name)
+        page.keyboard.press("Escape")
+        expect(page.locator("#teacher-modal")).to_be_hidden()
+        search.fill("unmatched-test-query-xyz")
+        expect(page.locator("#no-results-state")).to_be_visible()
+        page.locator("#clear-search-btn").click()
+        expect(cards.first).to_be_visible()
+        assert page.locator("main").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+        page.route("**/curriculum/data/teachers.json*", lambda route: route.abort())
+        page.reload(wait_until="domcontentloaded")
+        expect(page.locator("#teacher-load-error")).to_be_visible()
+        expect(page.locator("#no-results-state")).to_be_hidden()
         browser.close()

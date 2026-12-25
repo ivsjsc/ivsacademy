@@ -119,8 +119,8 @@
                             <h3 class="font-bold text-ivs-accent border-b border-white/10 pb-2 mb-2" data-lang-key="header_ivstech_title">IVS Tech</h3>
                             <a href="https://ivstech.store" target="_blank" rel="noopener noreferrer" class="dropdown-item" data-lang-key="header_ivstech"><i class="fas fa-laptop-code fa-fw mr-3 text-ivs-accent/70"></i>IVS Tech - Dịch vụ công nghệ</a>
                             <a href="https://ivstech.store/thiet-ke-website" target="_blank" rel="noopener noreferrer" class="dropdown-item" data-lang-key="header_ivstech_webdesign"><i class="fas fa-globe fa-fw mr-3 text-ivs-accent/70"></i>Thiết kế Website</a>
-                            <a href="https://ivstech.store" target="_blank" rel="noopener noreferrer" class="dropdown-item" data-lang-key="header_ivstech_edtech"><i class="fas fa-microchip fa-fw mr-3 text-ivs-accent/70"></i>Trang thiết bị công nghệ GD</a>
-                            <a href="https://ivstech.store" target="_blank" rel="noopener noreferrer" class="dropdown-item" data-lang-key="header_ivstech_tcnoithat"><i class="fas fa-couch fa-fw mr-3 text-ivs-accent/70"></i>Tư vấn, thi công nội thất GD</a>
+                            <a href="/Pages/ivscelestech.html#edtech-equipment" class="dropdown-item" data-lang-key="header_ivstech_edtech"><i class="fas fa-microchip fa-fw mr-3 text-ivs-accent/70"></i>Trang thiết bị công nghệ GD</a>
+                            <a href="/Pages/ivscelestech-tcnoithat.html" class="dropdown-item" data-lang-key="header_ivstech_tcnoithat"><i class="fas fa-couch fa-fw mr-3 text-ivs-accent/70"></i>Tư vấn, thi công nội thất GD</a>
                         </div>
                         <!-- Cột 3: Tư vấn Pháp lý -->
                         <div class="space-y-2">
@@ -466,19 +466,19 @@
                 <h4 class="mobile-menu-group-title">Giải pháp</h4>
                 <button aria-controls="submenu-solutions" aria-expanded="false" class="mobile-submenu-toggle"><span data-lang-key="nav_solutions">Giải pháp</span><i class="fas fa-chevron-down mobile-submenu-icon"></i></button>
                 <div class="mobile-submenu-content" id="submenu-solutions">
-                    <h5 class="mobile-menu-group-sub">Công nghệ ứng dụng</h5>
+                    <h5 class="mobile-menu-group-sub" data-lang-key="nav_solutions_tech_title">Công nghệ ứng dụng</h5>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_overview" href="/solutions.html">Tổng quan</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_edtech" href="/Pages/ivscelestech.html">Công nghệ GD</a>
                     <a data-ivs-product="learn" class="mobile-submenu-item" data-lang-key="ux_link_ivslearning" href="/#edtech-consultation" rel="noopener noreferrer">Tư vấn IVS Learn</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_upskill" href="/Pages/upskill.html">Nâng cao Trình độ</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_pricing" href="/Pages/bang-gia-tham-khao-gvnn-ivs.html">Bảng giá</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_solutions_teacher_list" href="/Pages/teacher-lists-available.html">Danh sách Giáo viên</a>
-                    <h5 class="mobile-menu-group-sub mt-2">IVS Tech</h5>
+                    <h5 class="mobile-menu-group-sub mt-2" data-lang-key="header_ivstech_title">IVS Tech</h5>
                     <a class="mobile-submenu-item" data-lang-key="header_ivstech" href="https://ivstech.store" target="_blank" rel="noopener noreferrer">IVS Tech - Dịch vụ công nghệ</a>
                     <a class="mobile-submenu-item" data-lang-key="header_ivstech_webdesign" href="https://ivstech.store/thiet-ke-website" target="_blank" rel="noopener noreferrer">Thiết kế Website</a>
-                    <a class="mobile-submenu-item" data-lang-key="header_ivstech_edtech" href="https://ivstech.store" target="_blank" rel="noopener noreferrer">Trang thiết bị công nghệ GD</a>
-                    <a class="mobile-submenu-item" data-lang-key="header_ivstech_tcnoithat" href="https://ivstech.store" target="_blank" rel="noopener noreferrer">Tư vấn, thi công nội thất GD</a>
-                    <h5 class="mobile-menu-group-sub mt-2">Tư vấn Pháp lý</h5>
+                    <a class="mobile-submenu-item" data-lang-key="header_ivstech_edtech" href="/Pages/ivscelestech.html#edtech-equipment">Trang thiết bị công nghệ GD</a>
+                    <a class="mobile-submenu-item" data-lang-key="header_ivstech_tcnoithat" href="/Pages/ivscelestech-tcnoithat.html">Tư vấn, thi công nội thất GD</a>
+                    <h5 class="mobile-menu-group-sub mt-2" data-lang-key="nav_services_legal_title">Tư vấn Pháp lý</h5>
                     <a class="mobile-submenu-item" data-lang-key="nav_services_legal_consulting" href="/Pages/legal_consulting.html">Tư vấn Chuyên sâu</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_services_legal_corporate" href="/Pages/psb_introduction.html">Luật Doanh nghiệp</a>
                     <a class="mobile-submenu-item" data-lang-key="nav_services_legal_civil" href="/Pages/litigation_consulting.html">Pháp luật Dân sự</a>
@@ -613,7 +613,21 @@
     }
 
     .desktop-dropdown { width: 240px; }
-    .desktop-mega-menu { width: 780px; }
+    /* Centre wide menus in the viewport, not underneath the individual trigger. */
+    #ivs-main-header .desktop-mega-menu {
+        position: fixed;
+        top: var(--ivs-header-height, 4.5rem);
+        left: 50%;
+        width: min(780px, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+        margin-top: 0;
+        transform: translate(-50%, -8px);
+    }
+    #ivs-main-header .desktop-dropdown-container:hover:not(:focus-within) .desktop-mega-menu,
+    #ivs-main-header .desktop-dropdown-container.open .desktop-mega-menu,
+    #ivs-main-header .desktop-nav-dropdown-toggle[aria-expanded="true"] + .desktop-mega-menu {
+        transform: translate(-50%, 0);
+    }
 
     .dropdown-item {
         display: flex;
