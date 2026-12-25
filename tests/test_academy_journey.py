@@ -67,3 +67,29 @@ def test_contact_waits_for_validation_handler():
         button.click()
         expect(page.locator("#form-status")).not_to_be_empty()
         browser.close()
+
+
+def test_centercare_links_route_to_consultation():
+    root = Path(__file__).resolve().parents[1]
+    destination = "/#edtech-consultation"
+    urls = json.loads((root / "scripts/academy-products.json").read_text(encoding="utf-8"))
+    assert urls["center"] == destination
+    pages = ("/", "/Pages/lkttnn.html", "/Pages/apps/ivsapps.html",
+             "/Pages/ivstech.html", "/Pages/webdesign.html", "/learning-materials.html")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        page = browser.new_page()
+        page.route("**/*", lambda route: route.continue_() if route.request.method == "GET" else route.abort())
+        for path in pages:
+            page.goto("http://localhost:8000" + path, wait_until="domcontentloaded")
+            links = page.locator('a[data-ivs-product="center"]')
+            expect(links.first).to_have_attribute("href", destination)
+            assert all(href == destination for href in links.evaluate_all("(links) => links.map(a => a.getAttribute('href'))"))
+            assert page.locator('[href*="centercareivs.web.app"]').count() == 0
+            assert page.locator('[src*="centercareivs.web.app"]').count() == 0
+        page.goto("http://localhost:8000/Pages/lkttnn.html", wait_until="domcontentloaded")
+        page.locator('main a[data-ivs-product="center"]').first.press("Enter")
+        expect(page).to_have_url("http://localhost:8000" + destination)
+        expect(page.locator("#form-service")).to_have_value("EdTech")
+        expect(page.locator('#edtech-consultation')).to_be_in_viewport()
+        browser.close()

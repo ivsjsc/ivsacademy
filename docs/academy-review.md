@@ -1,3 +1,7 @@
+## CenterCare customer link correction (25 December 2026)
+
+The owner confirmed the new Firebase migration login is not the correct customer-facing destination. Until the customer URL is approved, all Academy CenterCare links use the existing `/#edtech-consultation` route with EdTech preselection; application and demo labels now describe consultation. The migration hostname is excluded from navigational links. The CenterCare project, customer data and rollout stay unchanged. The previous reachability observations below are historical and do not authorize customer cutover.
+
 # IVS Academy · Release review
 
 **HOLD** pending owner confirmation of publication rights, active contact channels and enquiry delivery. Draft PR #68 remains isolated from production. [Branch preview](https://design-institutional-journey.ivsacademy.pages.dev/) · [Tested application preview](https://3aa01caf.ivsacademy.pages.dev/) · [Inventory](academy-inventory.md).

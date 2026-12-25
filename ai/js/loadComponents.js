@@ -249,7 +249,7 @@ async function loadHomeManagementAppsSection() {
         main.prepend(placeholder);
     }
 
-    await loadAndInject('/components/home-management-apps.html?v=20261225.2', 'home-management-apps-placeholder');
+    await loadAndInject('/components/home-management-apps.html?v=20261225.3', 'home-management-apps-placeholder');
 }
 
 /**
@@ -290,7 +290,7 @@ async function loadCommonComponents() {
         { id: 'cookie-consent-placeholder', url: '/components/cookie-consent.html', controller: window.IVSCookieConsentController }
     ];
 
-    const footerComponent = { id: 'footer-placeholder', url: '/components/footer.html?v=20261225.2', controller: window.IVSFooterController };
+    const footerComponent = { id: 'footer-placeholder', url: '/components/footer.html?v=20261225.3', controller: window.IVSFooterController };
 
     // Tải Header và FAB trước
     for (const comp of components) {

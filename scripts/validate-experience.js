@@ -93,7 +93,7 @@ for (const absolute of collectSourceHtml(root)) {
     const href = match[0].match(/\bhref="([^"]+)"/)?.[1];
     if (!href || href !== products[match[1]]) errors.push('Product URL mismatch in ' + path.relative(root, absolute) + ': ' + match[1]);
   }
-  if (/href="https?:\/\/(?:(?:[\w.-]+\.)?ivslearning\.(?:top|io\.vn)|ivscentercare\.web\.app)/i.test(source)) {
+  if (/href="https?:\/\/(?:(?:[\w.-]+\.)?ivslearning\.(?:top|io\.vn)|ivscentercare\.web\.app|centercareivs\.web\.app)/i.test(source)) {
     errors.push('Legacy product destination in ' + path.relative(root, absolute));
   }
   const assetPattern = /<(?:script|link)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']+)["'][^>]*>/gi;
