@@ -6,6 +6,7 @@ const IVSHeaderController = {
     activeDesktop: null,
     desktopTimer: 0,
     mobileCloseTimer: 0,
+    mobileFocusTimer: 0,
 
     cacheDOM() {
         this.header = document.getElementById('ivs-main-header');
@@ -168,6 +169,7 @@ const IVSHeaderController = {
         const wasOpen = this.mobileOpenBtn?.getAttribute('aria-expanded') === 'true';
         if (open === wasOpen) return;
         window.clearTimeout(this.mobileCloseTimer);
+        window.clearTimeout(this.mobileFocusTimer);
         this.mobileOpenBtn?.setAttribute('aria-expanded', String(open));
         if (open) {
             this.closeDesktop(); this.closeLanguages(); this.resetSubmenus();
@@ -176,21 +178,33 @@ const IVSHeaderController = {
             this.mobilePanel.inert = false;
             this.mobilePanel.setAttribute('aria-hidden', 'false');
             document.body.classList.add('menu-open');
-            // Commit the closed transform to the style tree before opening.
+            // Commit the closed transform first, then make the drawer visible
+            // and focus its close button after the open style has taken effect.
             this.mobilePanel.getBoundingClientRect();
-            requestAnimationFrame(() => {
+            this.mobilePanel.classList.add('is-open');
+            const focusDrawer = () => {
                 if (this.mobileOpenBtn?.getAttribute('aria-expanded') !== 'true') return;
-                this.mobilePanel.classList.add('is-open');
-                this.mobileCloseBtn?.focus();
+                if (this.mobilePanel.contains(document.activeElement)) return;
+                this.mobileCloseBtn?.getBoundingClientRect();
+                this.mobileCloseBtn?.focus({ preventScroll: true });
+            };
+            // Defer focus past pointer default actions and the first rendered
+            // frame. Do not steal focus if the user has already entered it.
+            requestAnimationFrame(() => {
+                focusDrawer();
+                this.mobileFocusTimer = window.setTimeout(focusDrawer, 80);
             });
         } else {
-            if (restoreFocus && this.mobileOpenBtn?.getClientRects().length) this.mobileOpenBtn.focus();
+            if (restoreFocus && this.mobileOpenBtn?.getClientRects().length) this.mobileOpenBtn.focus({ preventScroll: true });
             else if (this.mobilePanel.contains(document.activeElement)) document.activeElement.blur();
             this.mobilePanel.classList.remove('is-open');
             this.mobilePanel.setAttribute('aria-hidden', 'true');
             this.mobilePanel.inert = true;
-            const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
-            this.mobileCloseTimer = window.setTimeout(() => this.finishMobileMenuClose(), delay);
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                this.finishMobileMenuClose();
+            } else {
+                this.mobileCloseTimer = window.setTimeout(() => this.finishMobileMenuClose(), 300);
+            }
         }
     },
 
@@ -243,7 +257,10 @@ const IVSHeaderController = {
         this.mobileBackdrop?.addEventListener('click', event => { if (event.target === this.mobileBackdrop) this.toggleMobileMenu(false); });
         this.mobileMenu?.addEventListener('click', event => this.handleMobileMenuClick(event));
         this.mobileMenuContainer?.addEventListener('transitionend', event => {
-            if (event.target === this.mobileMenuContainer && event.propertyName === 'transform') this.finishMobileMenuClose();
+            if (event.target !== this.mobileMenuContainer || event.propertyName !== 'transform') return;
+            if (this.mobileOpenBtn?.getAttribute('aria-expanded') === 'true') {
+                if (!this.mobilePanel.contains(document.activeElement)) this.mobileCloseBtn?.focus({ preventScroll: true });
+            } else this.finishMobileMenuClose();
         });
         window.addEventListener('scroll', () => this.onScroll(), { passive: true });
         window.addEventListener('resize', () => {
@@ -265,6 +282,11 @@ const IVSHeaderController = {
                         item.getClientRects().length && !item.closest('[inert]'));
                     if (!items.length) return;
                     const first = items[0], last = items[items.length - 1];
+                    if (!this.mobilePanel.contains(document.activeElement)) {
+                        event.preventDefault();
+                        (event.shiftKey ? last : this.mobileCloseBtn || first).focus({ preventScroll: true });
+                        return;
+                    }
                     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
                     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
                 }

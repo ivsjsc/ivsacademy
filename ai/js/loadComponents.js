@@ -56,7 +56,7 @@ function ensureHeaderController() {
         script.addEventListener('error', () => reject(new Error('Failed to load IVSHeaderController')), { once: true });
 
         if (!existingScript) {
-            script.src = '/js/headerController.js?v=20261225.5';
+            script.src = '/js/headerController.js?v=20261225.8';
             script.defer = true;
             document.head.appendChild(script);
         }
@@ -283,7 +283,7 @@ async function loadCommonComponents() {
     }
     // Sử dụng đường dẫn Root-Relative Path
     const components = [
-        { id: 'header-placeholder', url: '/components/header.html?v=20261225.5', controller: window.IVSHeaderController },
+        { id: 'header-placeholder', url: '/components/header.html?v=20261225.8', controller: window.IVSHeaderController },
         // Giả định IVSFabController từ fabController.js đã định nghĩa
         { id: 'fab-container-placeholder', url: '/ai/components/fab-container.html?v=20260821.6', controller: window.IVSFabController },
         // Cookie consent component - site-wide privacy / cookie banner
