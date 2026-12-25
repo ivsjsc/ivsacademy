@@ -422,9 +422,15 @@ def test_shared_header_menu_geometry_keyboard_pointer_and_mobile():
                 print("Drawer focus state:", width, page.evaluate("""() => {
                     const p = document.querySelector('#ivs-mobile-menu-panel');
                     const b = document.querySelector('#mobile-menu-close-btn');
-                    return {active:document.activeElement?.id,panel:p.className,inert:p.inert,
+                    const active = document.activeElement?.id;
+                    const controller = window.IVSHeaderController;
+                    const state = {active,panel:p.className,inert:p.inert,
+                      buttonInertAncestor:!!b.closest('[inert]'),sameButton:controller.mobileCloseBtn===b,
+                      buttonTabIndex:b.tabIndex,buttonDisabled:b.disabled,
+                      openInPanel:p.contains(controller.mobileOpenBtn),
                       panelStyle:getComputedStyle(p).visibility,buttonStyle:getComputedStyle(b).visibility,
                       rect:b.getBoundingClientRect().toJSON()};
+                    b.focus({preventScroll:true}); state.manualFocus=document.activeElement?.id; return state;
                 }"""))
                 raise
             toggle = mobile_panel.locator('[aria-controls="submenu-services"]')

@@ -6,6 +6,7 @@ const IVSHeaderController = {
     activeDesktop: null,
     desktopTimer: 0,
     mobileCloseTimer: 0,
+    mobileFocusTimer: 0,
 
     cacheDOM() {
         this.header = document.getElementById('ivs-main-header');
@@ -168,6 +169,7 @@ const IVSHeaderController = {
         const wasOpen = this.mobileOpenBtn?.getAttribute('aria-expanded') === 'true';
         if (open === wasOpen) return;
         window.clearTimeout(this.mobileCloseTimer);
+        window.clearTimeout(this.mobileFocusTimer);
         this.mobileOpenBtn?.setAttribute('aria-expanded', String(open));
         if (open) {
             this.closeDesktop(); this.closeLanguages(); this.resetSubmenus();
@@ -186,8 +188,12 @@ const IVSHeaderController = {
                 this.mobileCloseBtn?.getBoundingClientRect();
                 this.mobileCloseBtn?.focus({ preventScroll: true });
             };
-            focusDrawer();
-            if (!this.mobilePanel.contains(document.activeElement)) requestAnimationFrame(focusDrawer);
+            // Defer focus past pointer default actions and the first rendered
+            // frame. Do not steal focus if the user has already entered it.
+            requestAnimationFrame(() => {
+                focusDrawer();
+                this.mobileFocusTimer = window.setTimeout(focusDrawer, 80);
+            });
         } else {
             if (restoreFocus && this.mobileOpenBtn?.getClientRects().length) this.mobileOpenBtn.focus({ preventScroll: true });
             else if (this.mobilePanel.contains(document.activeElement)) document.activeElement.blur();
@@ -273,6 +279,11 @@ const IVSHeaderController = {
                         item.getClientRects().length && !item.closest('[inert]'));
                     if (!items.length) return;
                     const first = items[0], last = items[items.length - 1];
+                    if (!this.mobilePanel.contains(document.activeElement)) {
+                        event.preventDefault();
+                        (event.shiftKey ? last : this.mobileCloseBtn || first).focus({ preventScroll: true });
+                        return;
+                    }
                     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
                     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
                 }
