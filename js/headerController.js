@@ -176,15 +176,20 @@ const IVSHeaderController = {
             this.mobilePanel.inert = false;
             this.mobilePanel.setAttribute('aria-hidden', 'false');
             document.body.classList.add('menu-open');
-            // Commit the closed transform to the style tree before opening.
+            // Commit the closed transform first, then make the drawer visible
+            // and focus its close button after the open style has taken effect.
             this.mobilePanel.getBoundingClientRect();
-            requestAnimationFrame(() => {
+            this.mobilePanel.classList.add('is-open');
+            const focusDrawer = () => {
                 if (this.mobileOpenBtn?.getAttribute('aria-expanded') !== 'true') return;
-                this.mobilePanel.classList.add('is-open');
-                this.mobileCloseBtn?.focus();
-            });
+                if (this.mobilePanel.contains(document.activeElement)) return;
+                this.mobileCloseBtn?.getBoundingClientRect();
+                this.mobileCloseBtn?.focus({ preventScroll: true });
+            };
+            focusDrawer();
+            if (!this.mobilePanel.contains(document.activeElement)) requestAnimationFrame(focusDrawer);
         } else {
-            if (restoreFocus && this.mobileOpenBtn?.getClientRects().length) this.mobileOpenBtn.focus();
+            if (restoreFocus && this.mobileOpenBtn?.getClientRects().length) this.mobileOpenBtn.focus({ preventScroll: true });
             else if (this.mobilePanel.contains(document.activeElement)) document.activeElement.blur();
             this.mobilePanel.classList.remove('is-open');
             this.mobilePanel.setAttribute('aria-hidden', 'true');
@@ -243,7 +248,10 @@ const IVSHeaderController = {
         this.mobileBackdrop?.addEventListener('click', event => { if (event.target === this.mobileBackdrop) this.toggleMobileMenu(false); });
         this.mobileMenu?.addEventListener('click', event => this.handleMobileMenuClick(event));
         this.mobileMenuContainer?.addEventListener('transitionend', event => {
-            if (event.target === this.mobileMenuContainer && event.propertyName === 'transform') this.finishMobileMenuClose();
+            if (event.target !== this.mobileMenuContainer || event.propertyName !== 'transform') return;
+            if (this.mobileOpenBtn?.getAttribute('aria-expanded') === 'true') {
+                if (!this.mobilePanel.contains(document.activeElement)) this.mobileCloseBtn?.focus({ preventScroll: true });
+            } else this.finishMobileMenuClose();
         });
         window.addEventListener('scroll', () => this.onScroll(), { passive: true });
         window.addEventListener('resize', () => {

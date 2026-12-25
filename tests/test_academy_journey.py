@@ -416,7 +416,17 @@ def test_shared_header_menu_geometry_keyboard_pointer_and_mobile():
             mobile_panel = page.locator("#ivs-mobile-menu-panel")
             mobile_open.click()
             expect(mobile_panel).to_have_attribute("aria-hidden", "false")
-            expect(page.locator("#mobile-menu-close-btn")).to_be_focused()
+            try:
+                expect(page.locator("#mobile-menu-close-btn")).to_be_focused()
+            except AssertionError:
+                print("Drawer focus state:", width, page.evaluate("""() => {
+                    const p = document.querySelector('#ivs-mobile-menu-panel');
+                    const b = document.querySelector('#mobile-menu-close-btn');
+                    return {active:document.activeElement?.id,panel:p.className,inert:p.inert,
+                      panelStyle:getComputedStyle(p).visibility,buttonStyle:getComputedStyle(b).visibility,
+                      rect:b.getBoundingClientRect().toJSON()};
+                }"""))
+                raise
             toggle = mobile_panel.locator('[aria-controls="submenu-services"]')
             toggle.click()
             expect(toggle).to_have_attribute("aria-expanded", "true")
