@@ -126,3 +126,65 @@ def test_consulting_cards_with_and_without_translations():
         expect(page.locator('[data-consulting-card="languages"]')).to_have_attribute("href", "/contact.html")
         expect(page.locator(".consulting-contact a")).to_have_attribute("href", "/contact.html")
         browser.close()
+
+
+def test_partnership_pages_responsive_multilingual_and_contact_context():
+    root = Path(__file__).resolve().parents[1]
+    locales = {lang: json.loads((root / "lang" / f"{lang}.json").read_text(encoding="utf-8"))
+               for lang in ("vi", "en", "zh")}
+    config = (
+        ("lkmamnon", 4, "kindergarten_partnership", "nav_services_education_kindergarten"),
+        ("lktieuhoc", 3, "school_partnership_primary", "nav_services_education_primary"),
+        ("lkthcsthpt", 6, "school_partnership_secondary", "nav_services_education_secondary_high"),
+        ("lkttnn", 6, "language_center_partnership", "nav_services_education_language_centers"),
+    )
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        context = browser.new_context(viewport={"width": 390, "height": 844})
+        context.route("**/*", lambda route: route.abort()
+                      if route.request.method != "GET" or "youtube" in route.request.url
+                      else route.continue_())
+        fallback_context = browser.new_context(java_script_enabled=False)
+        fallback_context.route("**/*", lambda route: route.abort()
+                               if "youtube" in route.request.url else route.continue_())
+        page = context.new_page()
+        fallback = fallback_context.new_page()
+        for name, count, interest, topic_key in config:
+            url = "http://localhost:8000/Pages/" + name + ".html"
+            fallback.goto(url, wait_until="domcontentloaded")
+            expect(fallback.locator("main h1")).not_to_be_empty()
+            expect(fallback.locator("#partnership-areas .partnership-card")).to_have_count(count)
+            page.goto(url, wait_until="domcontentloaded")
+            expect(page.locator("main h1")).to_be_visible()
+            expect(page.locator("#partnership-areas .partnership-card")).to_have_count(count)
+            expect(page.locator(".partnership-related-grid a")).to_have_count(3)
+            page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
+            for lang in ("vi", "en", "zh"):
+                page.evaluate("lang => window.changeLanguage(lang)", lang)
+                for node in page.locator("main [data-lang-key]").all():
+                    key = node.get_attribute("data-lang-key")
+                    expect(node).to_have_text(locales[lang][key].strip())
+                expect(page).to_have_title(locales[lang][name + "_page_title"])
+                for width in (390, 768, 1024, 1440):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    assert page.locator("main").evaluate(
+                        "el => el.scrollWidth <= el.clientWidth + 1"
+                    )
+                    assert page.locator(".partnership-hero-copy").evaluate(
+                        "el => el.scrollWidth <= el.clientWidth + 1"
+                    )
+            page.locator(".partnership-actions a").first.press("Enter")
+            expect(page).to_have_url(url + "#partnership-contact")
+            page.locator(".partnership-contact a").click()
+            expect(page.locator("#partnership-contact-context")).to_be_visible()
+            expect(page.locator('input[name="source_page"]')).to_have_value(
+                "contact.html?interest=" + interest
+            )
+            expect(page.locator("#message")).to_have_value("")
+            page.wait_for_function("window.langSystem && window.langSystem.isLoaded")
+            page.evaluate("window.changeLanguage('en')")
+            expect(page.locator("#partnership-contact-topic")).to_have_text(locales["en"][topic_key])
+        page.goto("http://localhost:8000/contact.html?interest=unknown")
+        expect(page.locator("#partnership-contact-context")).to_be_hidden()
+        expect(page.locator('input[name="source_page"]')).to_have_value("contact.html")
+        browser.close()

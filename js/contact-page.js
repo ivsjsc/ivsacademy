@@ -73,6 +73,41 @@
     return result;
   }
 
+  // Only recognized Academy links may set a visible consultation context.
+  function initializePartnershipContext(form) {
+    const interest = new URLSearchParams(window.location.search).get('interest');
+    const topics = new Map([
+      ['kindergarten_partnership', 'nav_services_education_kindergarten'],
+      ['school_partnership_primary', 'nav_services_education_primary'],
+      ['primary_english', 'lkth_collab_lang_title'],
+      ['school_partnership_secondary', 'nav_services_education_secondary_high'],
+      ['school_partnership_secondary_gallery', 'nav_services_education_secondary_high'],
+      ['language_center_partnership', 'nav_services_education_language_centers']
+    ]);
+    if (!topics.has(interest)) return;
+    const box = document.getElementById('partnership-contact-context');
+    const topic = document.getElementById('partnership-contact-topic');
+    if (!box || !topic) return;
+    const key = topics.get(interest);
+    const vietnamese = {
+      nav_services_education_kindergarten: 'Liên kết Mầm non',
+      nav_services_education_primary: 'Liên kết Tiểu học',
+      lkth_collab_lang_title: 'Tiếng Anh Cambridge Super Minds',
+      nav_services_education_secondary_high: 'Liên kết THCS & THPT',
+      nav_services_education_language_centers: 'Liên kết Trung tâm Ngoại ngữ'
+    };
+    function updateTopic() {
+      const value = message(key);
+      topic.textContent = value === key ? vietnamese[key] : value;
+    }
+    updateTopic();
+    window.addEventListener('translationsLoaded', updateTopic);
+    window.addEventListener('languageChanged', updateTopic);
+    box.hidden = false;
+    // Preserve the established payload schema and user-entered message.
+    form.elements.source_page.value = 'contact.html?interest=' + interest;
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
@@ -81,6 +116,7 @@
 
     if (!contactForm || !formStatus || contactForm.dataset.ivsBound === '1') return;
     contactForm.dataset.ivsBound = '1';
+    initializePartnershipContext(contactForm);
 
     if (startedAtInput && !startedAtInput.value) startedAtInput.value = String(Date.now());
 
@@ -137,7 +173,9 @@
         });
 
         setStatus(formStatus, message('enquiry_success'), 'success');
+        const sourcePage = contactForm.elements.source_page.value;
         contactForm.reset();
+        contactForm.elements.source_page.value = sourcePage;
         if (startedAtInput) startedAtInput.value = String(Date.now());
       } catch (error) {
         console.error('[Contact] Submit failed:', error);

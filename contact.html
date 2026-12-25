@@ -80,6 +80,9 @@
                 <div>
                     <h2 class="text-3xl font-bold text-white mb-6" data-lang-key="contact_form_title">Gửi yêu cầu</h2>
                     <form id="contact-form" method="POST" class="space-y-6" novalidate>
+                        <p id="partnership-contact-context" hidden class="rounded-lg border border-ivs-border p-4 text-white">
+                            <span data-lang-key="partnership_contact_context">Nhu cầu tư vấn</span>: <strong id="partnership-contact-topic"></strong>
+                        </p>
                         <input type="hidden" name="startedAt" id="contact-started-at" value="" />
                         <input type="hidden" name="source_page" value="contact.html" />
                         <input type="text" name="botField" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
@@ -120,7 +123,7 @@
 <script src="/js/language.js?v=20260821.6"></script>
 <script src="/ai/js/fabController.js"></script>
 <script defer src="/js/contact-config.js"></script>
-<script defer src="/js/contact-page.js?v=44cbaf1-1"></script>
+<script defer src="/js/contact-page.js?v=20261225.2"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         if (typeof AOS !== 'undefined') {
