@@ -50,7 +50,7 @@ const IVSHeaderController = {
         const viewport = document.documentElement.clientWidth;
         const header = this.header.getBoundingClientRect();
         const trigger = menu.trigger.getBoundingClientRect();
-        const width = menu.panel.getBoundingClientRect().width;
+        const width = menu.panel.offsetWidth;
         if (!width) return;
         const left = menu.panel.classList.contains('desktop-mega-menu')
             ? (viewport - width) / 2

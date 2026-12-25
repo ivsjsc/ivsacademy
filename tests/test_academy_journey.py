@@ -382,9 +382,10 @@ def test_shared_header_menu_geometry_keyboard_pointer_and_mobile():
                 expect(trigger).to_have_attribute("aria-expanded", "true")
                 expect(panel).to_have_attribute("aria-hidden", "false")
                 expect(page.locator(".desktop-nav-dropdown-toggle[aria-expanded='true']")).to_have_count(1)
-                assert panel.evaluate(
-                    "el => {const r=el.getBoundingClientRect();return r.left>=0 && r.right<=document.documentElement.clientWidth+1 && r.top>=document.querySelector('#ivs-main-header').getBoundingClientRect().bottom-1;}"
+                geometry = panel.evaluate(
+                    "el => {const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,headerBottom:document.querySelector('#ivs-main-header').getBoundingClientRect().bottom,viewport:document.documentElement.clientWidth};}"
                 )
+                assert geometry["left"] >= 0 and geometry["right"] <= geometry["viewport"] + 1 and geometry["top"] >= geometry["headerBottom"] - 1, (width, index, geometry)
                 panel.locator("a").first.hover()
                 expect(trigger).to_have_attribute("aria-expanded", "true")
                 page.mouse.move(4, 600)
