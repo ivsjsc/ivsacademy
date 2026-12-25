@@ -269,6 +269,9 @@ def test_solution_directory_pages_and_navigation():
                 assert mega.evaluate(
                     "el => {const r=el.getBoundingClientRect(); return r.left >= -1 && r.right <= window.innerWidth + 1}"
                 )
+                assert mega.evaluate(
+                    "el => getComputedStyle(el.firstElementChild).gridTemplateColumns.split(' ').length"
+                ) == (2 if key == "nav_services" else 3)
                 page.keyboard.press("Escape")
         browser.close()
 

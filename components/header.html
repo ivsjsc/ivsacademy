@@ -623,6 +623,20 @@
         margin-top: 0;
         transform: translate(-50%, -8px);
     }
+    #ivs-main-header .desktop-mega-menu > .grid {
+        display: grid;
+        gap: 1.25rem;
+        padding: 1.25rem;
+    }
+    #ivs-main-header .desktop-mega-menu > .grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #ivs-main-header .desktop-mega-menu > .grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #ivs-main-header .desktop-mega-menu > .grid > div {
+        min-width: 0;
+    }
     #ivs-main-header .desktop-dropdown-container:hover:not(:focus-within) .desktop-mega-menu,
     #ivs-main-header .desktop-dropdown-container.open .desktop-mega-menu,
     #ivs-main-header .desktop-nav-dropdown-toggle[aria-expanded="true"] + .desktop-mega-menu {
